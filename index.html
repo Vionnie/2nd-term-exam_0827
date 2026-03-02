@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>MyLife · 个人管家</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #f3f4f6; padding: 16px; padding-bottom: 80px; }
+        .header { margin-bottom: 24px; }
+        .date { color: #6b7280; font-size: 14px; margin-top: 4px; }
+        h1 { font-size: 28px; color: #1f2937; }
+        
+        .card-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+        .big-card { background: white; border-radius: 24px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-decoration: none; color: inherit; display: block; }
+        .big-card-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .big-card-stats { color: #6b7280; font-size: 15px; }
+        .items-card { border-left: 5px solid #3b82f6; }
+        .tasks-card { border-left: 5px solid #10b981; }
+        
+        .section-title { font-size: 18px; font-weight: 600; margin: 20px 0 12px 0; color: #374151; }
+        
+        .preview-list { background: white; border-radius: 20px; padding: 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .preview-item { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; }
+        .preview-item:last-child { border-bottom: none; }
+        .preview-name { flex: 1; font-size: 16px; }
+        .preview-detail { color: #9ca3af; font-size: 14px; }
+        .dot-blue { width: 8px; height: 8px; background: #3b82f6; border-radius: 50%; margin-right: 12px; }
+        .dot-green { width: 8px; height: 8px; background: #10b981; border-radius: 50%; margin-right: 12px; }
+        .task-checkbox { width: 20px; height: 20px; border: 2px solid #d1d5db; border-radius: 50%; margin-right: 12px; }
+        .task-completed { background: #10b981; border-color: #10b981; position: relative; }
+        .task-completed::after { content: "✓"; color: white; position: absolute; left: 3px; top: -2px; font-size: 14px; }
+        
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 24px; display: flex; justify-content: space-around; border-top: 1px solid #e5e7eb; }
+        .nav-item { text-align: center; color: #6b7280; text-decoration: none; font-size: 14px; }
+        .nav-item.active { color: #3b82f6; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>👋 我的生活管家</h1>
+    <div class="date" id="todayDate"></div>
+</div>
+
+<div class="card-grid">
+    <a href="items.html" class="big-card items-card">
+        <div class="big-card-title">
+            <span>📦</span> 我的物品
+        </div>
+        <div class="big-card-stats" id="itemsStats">加载中...</div>
+    </a>
+    
+    <a href="tasks.html" class="big-card tasks-card">
+        <div class="big-card-title">
+            <span>✅</span> 我的任务
+        </div>
+        <div class="big-card-stats" id="tasksStats">加载中...</div>
+    </a>
+</div>
+
+<div class="section-title">📋 最近添加的物品</div>
+<div class="preview-list" id="recentItems">
+    <div style="padding: 16px; text-align: center; color: #9ca3af;">加载中...</div>
+</div>
+
+<div class="section-title">⏰ 今天要做的任务</div>
+<div class="preview-list" id="todayTasks">
+    <div style="padding: 16px; text-align: center; color: #9ca3af;">加载中...</div>
+</div>
+
+<div class="bottom-nav">
+    <a href="index.html" class="nav-item active">🏠 首页</a>
+    <a href="items.html" class="nav-item">📦 物品</a>
+    <a href="tasks.html" class="nav-item">✅ 任务</a>
+</div>
+
+<script>
+    // 显示今天日期
+    let today = new Date();
+    let year = today.getFullYear();
+    let month = String(today.getMonth() + 1).padStart(2, '0');
+    let day = String(today.getDate()).padStart(2, '0');
+    document.getElementById('todayDate').innerText = `${year}年${month}月${day}`;
+
+    // 读取物品数据
+    function getItems() {
+        let data = localStorage.getItem('mylife_items');
+        return data ? JSON.parse(data) : [];
+    }
+
+    // 读取任务数据
+    function getTasks() {
+        let data = localStorage.getItem('mylife_tasks');
+        return data ? JSON.parse(data) : [];
+    }
+
+    // 更新首页统计
+    function updateStats() {
+        let items = getItems();
+        let tasks = getTasks();
+        
+        // 物品统计
+        document.getElementById('itemsStats').innerText = `已存 ${items.length} 件物品`;
+        
+        // 任务统计
+        let todayTasks = tasks.filter(t => {
+            if (t.completed) return false;
+            if (!t.date) return true; // 没有日期的默认今天
+            return t.date === `${year}-${month}-${day}`;
+        });
+        document.getElementById('tasksStats').innerText = `今天还有 ${todayTasks.length} 项待办`;
+        
+        // 最近5件物品
+        let recentItems = [...items].sort((a,b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')).slice(0,5);
+        let itemsHtml = '';
+        if (recentItems.length === 0) {
+            itemsHtml = '<div class="preview-item" style="color:#9ca3af;">暂无物品，快去添加</div>';
+        } else {
+            recentItems.forEach(item => {
+                itemsHtml += `
+                    <div class="preview-item">
+                        <span class="dot-blue"></span>
+                        <span class="preview-name">${item.name}</span>
+                        <span class="preview-detail">${item.location || ''}</span>
+                    </div>
+                `;
+            });
+        }
+        document.getElementById('recentItems').innerHTML = itemsHtml;
+        
+        // 今天任务
+        let todayList = tasks.filter(t => {
+            if (t.completed) return false;
+            if (!t.date) return true;
+            return t.date === `${year}-${month}-${day}`;
+        }).slice(0,5);
+        
+        let tasksHtml = '';
+        if (todayList.length === 0) {
+            tasksHtml = '<div class="preview-item" style="color:#9ca3af;">今天没有待办任务</div>';
+        } else {
+            todayList.forEach(task => {
+                tasksHtml += `
+                    <div class="preview-item">
+                        <span class="dot-green"></span>
+                        <span class="preview-name">${task.title}</span>
+                    </div>
+                `;
+            });
+        }
+        document.getElementById('todayTasks').innerHTML = tasksHtml;
+    }
+
+    updateStats();
+</script>
+
+</body>
+</html>

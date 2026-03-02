@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>任务管理 · MyLife</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+        body { background: #f3f4f6; padding: 16px; padding-bottom: 80px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        h1 { font-size: 24px; color: #1f2937; }
+        .add-btn { background: #10b981; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .date-group { margin-bottom: 20px; }
+        .date-title { font-weight: 600; color: #374151; margin-bottom: 8px; padding-left: 4px; }
+        .task-card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 8px; display: flex; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-checkbox { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #d1d5db; margin-right: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .task-checkbox.completed { background: #10b981; border-color: #10b981; color: white; }
+        .task-content { flex: 1; }
+        .task-title { font-size: 16px; margin-bottom: 4px; }
+        .task-title.completed { text-decoration: line-through; color: #9ca3af; }
+        .task-date { font-size: 12px; color: #9ca3af; }
+        .delete-task { color: #ef4444; font-size: 20px; cursor: pointer; padding: 8px; }
+        .empty-state { text-align: center; color: #9ca3af; margin-top: 60px; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 24px; display: flex; justify-content: space-around; border-top: 1px solid #e5e7eb; }
+        .nav-item { text-align: center; color: #6b7280; text-decoration: none; font-size: 14px; }
+        .nav-item.active { color: #10b981; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="index.html" style="text-decoration:none; color:#1f2937; font-size:28px;">←</a>
+    <h1>✅ 我的任务</h1>
+    <a href="add-task.html" class="add-btn">+</a>
+</div>
+
+<div id="taskList"></div>
+
+<div class="bottom-nav">
+    <a href="index.html" class="nav-item">🏠 首页</a>
+    <a href="items.html" class="nav-item">📦 物品</a>
+    <a href="tasks.html" class="nav-item active">✅ 任务</a>
+</div>
+
+<script>
+    function getTasks() {
+        let data = localStorage.getItem('mylife_tasks');
+        return data ? JSON.parse(data) : [];
+    }
+
+    function saveTasks(tasks) {
+        localStorage.setItem('mylife_tasks', JSON.stringify(tasks));
+    }
+
+    function toggleTask(id) {
+        let tasks = getTasks();
+        tasks = tasks.map(t => {
+            if (t.id == id) {
+                t.completed = !t.completed;
+            }
+            return t;
+        });
+        saveTasks(tasks);
+        renderTasks();
+    }
+
+    function deleteTask(id) {
+        if (confirm('删除这个任务？')) {
+            let tasks = getTasks();
+            tasks = tasks.filter(t => t.id != id);
+            saveTasks(tasks);
+            renderTasks();
+        }
+    }
+
+    function renderTasks() {
+        let tasks = getTasks();
+        
+        // 按日期分组
+        let groups = {};
+        tasks.forEach(task => {
+            let date = task.date || '未设置日期';
+            if (!groups[date]) groups[date] = [];
+            groups[date].push(task);
+        });
+
+        // 排序日期
+        let sortedDates = Object.keys(groups).sort((a,b) => a.localeCompare(b));
+
+        let html = '';
+        if (tasks.length === 0) {
+            html = '<div class="empty-state">📭 没有任务，点击➕添加</div>';
+        } else {
+            sortedDates.forEach(date => {
+                html += `<div class="date-group"><div class="date-title">📅 ${date}</div>`;
+                groups[date].forEach(task => {
+                    html += `
+                        <div class="task-card">
+                            <div class="task-checkbox ${task.completed ? 'completed' : ''}" onclick="toggleTask(${task.id})">
+                                ${task.completed ? '✓' : ''}
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title ${task.completed ? 'completed' : ''}">${task.title}</div>
+                                ${task.desc ? `<div style="font-size:13px; color:#6b7280;">${task.desc}</div>` : ''}
+                            </div>
+                            <div class="delete-task" onclick="deleteTask(${task.id})">🗑️</div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            });
+        }
+        document.getElementById('taskList').innerHTML = html;
+    }
+
+    renderTasks();
+</script>
+
+</body>
+</html>
