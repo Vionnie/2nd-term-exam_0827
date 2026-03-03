@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加物品</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+        body { background: #f3f4f6; padding: 16px; }
+        .header { display: flex; align-items: center; margin-bottom: 20px; }
+        .back-btn { font-size: 28px; text-decoration: none; color: #1f2937; margin-right: 16px; }
+        h2 { font-size: 22px; }
+        .form-card { background: white; border-radius: 24px; padding: 20px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 6px; color: #4b5563; }
+        input, textarea { width: 100%; padding: 14px; border: 1px solid #e5e7eb; border-radius: 16px; font-size: 16px; }
+        .button-group { display: flex; gap: 12px; margin-top: 24px; }
+        .save-btn { flex: 2; background: #3b82f6; color: white; border: none; padding: 16px; border-radius: 30px; font-size: 18px; cursor: pointer; }
+        .cancel-btn { flex: 1; background: #e5e7eb; color: #1f2937; border: none; padding: 16px; border-radius: 30px; font-size: 18px; text-decoration: none; text-align: center; }
+        .delete-in-edit { background: #fee2e2; color: #ef4444; text-align: center; padding: 14px; border-radius: 20px; margin-top: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="item.html" class="back-btn">←</a>
+    <h2 id="formTitle">添加物品</h2>
+</div>
+
+<div class="form-card">
+    <div class="form-group">
+        <label>物品名称</label>
+        <input type="text" id="itemName" placeholder="例如：指甲刀">
+    </div>
+    <div class="form-group">
+        <label>存放位置</label>
+        <input type="text" id="itemLocation" placeholder="例如：玄关柜第二层">
+    </div>
+    <div class="form-group">
+        <label>详细描述（可选）</label>
+        <textarea id="itemDesc" placeholder="颜色、品牌等"></textarea>
+    </div>
+    
+    <div class="button-group">
+        <button class="save-btn" onclick="saveItem()">保存</button>
+        <a href="item.html" class="cancel-btn">取消</a>
+    </div>
+    
+    <div id="deleteOption" style="display:none;" class="delete-in-edit" onclick="deleteItem()">
+        删除这个物品
+    </div>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const editId = urlParams.get('id');
+
+    function getItems() {
+        let data = localStorage.getItem('mylife_items');
+        return data ? JSON.parse(data) : [];
+    }
+
+    function saveItems(items) {
+        localStorage.setItem('mylife_items', JSON.stringify(items));
+    }
+
+    if (editId) {
+        document.getElementById('formTitle').innerText = '编辑物品';
+        let items = getItems();
+        let item = items.find(i => i.id == editId);
+        if (item) {
+            document.getElementById('itemName').value = item.name || '';
+            document.getElementById('itemLocation').value = item.location || '';
+            document.getElementById('itemDesc').value = item.description || '';
+            document.getElementById('deleteOption').style.display = 'block';
+        }
+    }
+
+    function saveItem() {
+        let name = document.getElementById('itemName').value.trim();
+        let location = document.getElementById('itemLocation').value.trim();
+        if (!name || !location) {
+            alert('名称和位置不能为空');
+            return;
+        }
+
+        let items = getItems();
+        let now = new Date().toISOString().slice(0,10);
+
+        if (editId) {
+            items = items.map(item => {
+                if (item.id == editId) {
+                    return {
+                        ...item,
+                        name: name,
+                        location: location,
+                        description: document.getElementById('itemDesc').value.trim(),
+                        updatedAt: now
+                    };
+                }
+                return item;
+            });
+        } else {
+            let newItem = {
+                id: Date.now(),
+                name: name,
+                location: location,
+                description: document.getElementById('itemDesc').value.trim(),
+                updatedAt: now
+            };
+            items.push(newItem);
+        }
+
+        saveItems(items);
+        window.location.href = 'item.html';
+    }
+
+    function deleteItem() {
+        if (confirm('确定删除？')) {
+            let items = getItems();
+            items = items.filter(item => item.id != editId);
+            saveItems(items);
+            window.location.href = 'item.html';
+        }
+    }
+</script>
+
+</body>
+</html>

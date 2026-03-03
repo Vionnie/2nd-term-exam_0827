@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>MyLife · 个人管家</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        body { background: #f0f9ff; padding: 16px; padding-bottom: 80px; }
+        
+        /* 主色调：浅蓝色 */
+        .header { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .date-box { background: white; padding: 8px 20px; border-radius: 40px; font-size: 14px; color: #0369a1; box-shadow: 0 4px 10px rgba(59,130,246,0.1); border: 1px solid #bae6fd; }
+        
+        /* Hero 区域 */
+        .hero { text-align: center; margin: 10px 0 25px; }
+        .hero h1 { font-size: 42px; font-weight: 700; background: linear-gradient(135deg, #0369a1, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; letter-spacing: 1px; }
+        .hero-sub { font-size: 18px; color: #0284c7; font-weight: 300; letter-spacing: 1px; }
+        
+        /* 统计圆环卡片 */
+        .stats-circle-card { background: white; border-radius: 28px; padding: 22px; margin-bottom: 24px; box-shadow: 0 8px 20px rgba(59,130,246,0.12); display: flex; align-items: center; gap: 20px; border: 1px solid #dbeafe; }
+        .circle-progress { width: 100px; height: 100px; position: relative; }
+        .circle-bg { width: 100px; height: 100px; border-radius: 50%; background: #e0f2fe; }
+        .circle-fill { position: absolute; top: 0; left: 0; width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#0284c7 0deg, #e0f2fe 0deg); transition: all 0.3s; }
+        .circle-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; font-weight: bold; color: #0369a1; }
+        .stats-info { flex: 1; }
+        .stats-row { display: flex; justify-content: space-between; margin-bottom: 8px; color: #334155; }
+        .stats-label { color: #64748b; }
+        .stats-value { font-weight: 600; color: #0369a1; }
+        .progress-bar-bg { height: 8px; background: #e0f2fe; border-radius: 10px; overflow: hidden; margin: 8px 0; }
+        .progress-bar-fill { height: 8px; background: #0284c7; border-radius: 10px; width: 0%; }
+        
+        /* 卡片通用 */
+        .card-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+        .big-card { background: white; border-radius: 24px; padding: 22px; box-shadow: 0 6px 16px rgba(59,130,246,0.08); text-decoration: none; color: inherit; display: block; border: 1px solid #dbeafe; transition: all 0.2s; }
+        .big-card:active { transform: scale(0.99); background: #f5fbff; }
+        .big-card-title { font-size: 22px; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; color: #0369a1; }
+        .big-card-stats { color: #0284c7; font-size: 15px; }
+        .items-card { border-left: 5px solid #0284c7; }
+        .tasks-card { border-left: 5px solid #0ea5e9; }
+        
+        /* 四象限预览 */
+        .section-title { font-size: 18px; font-weight: 600; margin: 25px 0 12px; color: #0369a1; display: flex; align-items: center; gap: 8px; }
+        .quadrant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .quadrant-item { background: white; border-radius: 20px; padding: 16px; box-shadow: 0 4px 12px rgba(59,130,246,0.06); cursor: pointer; transition: all 0.2s; border-left: 5px solid; border: 1px solid #dbeafe; }
+        .quadrant-item:active { transform: scale(0.98); background: #f0f9ff; }
+        .quadrant-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .quadrant-emoji { font-size: 24px; }
+        .quadrant-count { font-size: 28px; font-weight: bold; color: #0369a1; }
+        .quadrant-name { font-size: 14px; color: #0284c7; font-weight: 500; }
+        .quadrant-desc { font-size: 12px; color: #7c9ec9; margin-top: 4px; }
+        
+        .q-urgent-important { border-left-color: #b91c1c; }
+        .q-important-noturgent { border-left-color: #92400e; }
+        .q-urgent-notimportant { border-left-color: #9d174d; }
+        .q-notimportant-noturgent { border-left-color: #3730a3; }
+        
+        /* 预览列表 */
+        .preview-list { background: white; border-radius: 20px; padding: 8px 0; box-shadow: 0 4px 12px rgba(59,130,246,0.06); margin-bottom: 20px; border: 1px solid #dbeafe; }
+        .preview-item { padding: 14px 18px; border-bottom: 1px solid #e0f2fe; display: flex; align-items: center; }
+        .preview-item:last-child { border-bottom: none; }
+        .preview-name { flex: 1; font-size: 16px; color: #164863; }
+        .preview-detail { color: #0284c7; font-size: 14px; }
+        .dot-blue { width: 8px; height: 8px; background: #0284c7; border-radius: 50%; margin-right: 12px; }
+        .dot-green { width: 8px; height: 8px; background: #0ea5e9; border-radius: 50%; margin-right: 12px; }
+        .dot-red { width: 8px; height: 8px; background: #b91c1c; border-radius: 50%; margin-right: 12px; }
+        
+        /* 團隊介紹 */
+        .team-section { text-align: center; margin: 40px 0 20px; padding-top: 20px; border-top: 2px dashed #bae6fd; }
+        .team-title { font-size: 14px; color: #0284c7; margin-bottom: 12px; letter-spacing: 2px; font-weight: 300; }
+        .team-members { display: flex; justify-content: center; gap: 30px; font-size: 18px; font-weight: 500; color: #0369a1; }
+        .team-members span { background: #e0f2fe; padding: 6px 24px; border-radius: 40px; box-shadow: 0 2px 8px rgba(59,130,246,0.1); border: 1px solid #bae6fd; }
+        
+        /* 底部导航 */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 24px; display: flex; justify-content: space-around; border-top: 2px solid #dbeafe; box-shadow: 0 -4px 12px rgba(59,130,246,0.05); }
+        .nav-item { text-align: center; color: #64748b; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .nav-item.active { color: #0284c7; font-weight: 600; }
+        
+        /* RWD 优化 */
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 38px; }
+            .hero-sub { font-size: 16px; }
+            .stats-circle-card { padding: 16px; }
+            .circle-progress { width: 80px; height: 80px; }
+            .circle-bg { width: 80px; height: 80px; }
+            .circle-fill { width: 80px; height: 80px; }
+            .circle-text { font-size: 20px; }
+            .quadrant-grid { gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div></div>
+    <div class="date-box" id="todayDate"></div>
+</div>
+
+<!-- Hero 區域 -->
+<div class="hero">
+    <h1>MyLife</h1>
+    <div class="hero-sub">你的生活 · 井然有序</div>
+</div>
+
+<!-- 统计圆环卡片 -->
+<div class="stats-circle-card" id="statsCard">
+    <div class="circle-progress">
+        <div class="circle-bg"></div>
+        <div class="circle-fill" id="circleFill"></div>
+        <div class="circle-text" id="circlePercent">0%</div>
+    </div>
+    <div class="stats-info">
+        <div class="stats-row">
+            <span class="stats-label">今日任务</span>
+            <span class="stats-value" id="todayTotal">0</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="stats-row">
+            <span class="stats-label">已完成</span>
+            <span class="stats-value" id="todayCompleted">0</span>
+        </div>
+        <div class="stats-row">
+            <span class="stats-label">剩余</span>
+            <span class="stats-value" id="todayRemaining">0</span>
+        </div>
+    </div>
+</div>
+
+<!-- 物品和任务卡片 -->
+<div class="card-grid">
+    <a href="item.html" class="big-card items-card">
+        <div class="big-card-title">
+            <span>📦</span> 我的物品
+        </div>
+        <div class="big-card-stats" id="itemsStats">加载中...</div>
+    </a>
+    
+    <a href="task.html" class="big-card tasks-card">
+        <div class="big-card-title">
+            <span>✅</span> 我的任务
+        </div>
+        <div class="big-card-stats" id="tasksStats">加载中...</div>
+    </a>
+</div>
+
+<!-- 四象限预览标题 -->
+<div class="section-title">
+    <span>📊 任务四象限</span>
+    <span style="font-size:14px; color:#94a3b8; font-weight:normal;">点击卡片查看详情</span>
+</div>
+
+<!-- 四象限网格 -->
+<div class="quadrant-grid">
+    <div class="quadrant-item q-urgent-important" onclick="location.href='task.html?filter=urgent-important'">
+        <div class="quadrant-header">
+            <span class="quadrant-emoji">⚡</span>
+            <span class="quadrant-count" id="qUI">0</span>
+        </div>
+        <div class="quadrant-name">紧急重要</div>
+        <div class="quadrant-desc">马上做</div>
+    </div>
+    <div class="quadrant-item q-important-noturgent" onclick="location.href='task.html?filter=important-noturgent'">
+        <div class="quadrant-header">
+            <span class="quadrant-emoji">📅</span>
+            <span class="quadrant-count" id="qIN">0</span>
+        </div>
+        <div class="quadrant-name">重要不紧急</div>
+        <div class="quadrant-desc">计划做</div>
+    </div>
+    <div class="quadrant-item q-urgent-notimportant" onclick="location.href='task.html?filter=urgent-notimportant'">
+        <div class="quadrant-header">
+            <span class="quadrant-emoji">🔥</span>
+            <span class="quadrant-count" id="qUN">0</span>
+        </div>
+        <div class="quadrant-name">紧急不重要</div>
+        <div class="quadrant-desc">让别人做</div>
+    </div>
+    <div class="quadrant-item q-notimportant-noturgent" onclick="location.href='task.html?filter=notimportant-noturgent'">
+        <div class="quadrant-header">
+            <span class="quadrant-emoji">🗑️</span>
+            <span class="quadrant-count" id="qNN">0</span>
+        </div>
+        <div class="quadrant-name">不重要不紧急</div>
+        <div class="quadrant-desc">尽量不做</div>
+    </div>
+</div>
+
+<!-- 最近添加的物品 -->
+<div class="section-title">📋 最近添加的物品</div>
+<div class="preview-list" id="recentItems">
+    <div style="padding: 16px; text-align: center; color: #94a3b8;">加载中...</div>
+</div>
+
+<!-- 紧急重要任务预览 -->
+<div class="section-title">
+    <span>⚡ 紧急重要任务</span>
+    <span style="font-size:14px; color:#94a3b8; font-weight:normal;">未完成</span>
+</div>
+<div class="preview-list" id="urgentTasks">
+    <div style="padding: 16px; text-align: center; color: #94a3b8;">加载中...</div>
+</div>
+
+<!-- 團隊介紹 -->
+<div class="team-section">
+    <div class="team-title">MADE WITH 💙 BY</div>
+    <div class="team-members">
+        <span>Leah</span>
+        <span>Vionnie</span>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="index.html" class="nav-item active">🏠 首页</a>
+    <a href="item.html" class="nav-item">📦 物品</a>
+    <a href="task.html" class="nav-item">✅ 任务</a>
+</div>
+
+<script>
+    // ================== 工具函数 ==================
+    function getTodayStr() {
+        let today = new Date();
+        let year = today.getFullYear();
+        let month = String(today.getMonth() + 1).padStart(2, '0');
+        let day = String(today.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
+
+    // 显示今天日期
+    document.getElementById('todayDate').innerText = getTodayStr();
+
+    // ================== 读取数据 ==================
+    function getItems() {
+        let data = localStorage.getItem('mylife_items');
+        return data ? JSON.parse(data) : [];
+    }
+
+    function getTasks() {
+        let data = localStorage.getItem('mylife_tasks');
+        return data ? JSON.parse(data) : [];
+    }
+
+    // ================== 更新所有统计 ==================
+    function updateAllStats() {
+        let items = getItems();
+        let tasks = getTasks();
+        let todayStr = getTodayStr();
+        
+        // 1. 物品统计
+        document.getElementById('itemsStats').innerText = `已存 ${items.length} 件物品`;
+        
+        // 2. 任务总数统计
+        let totalTasks = tasks.length;
+        let completedTasks = tasks.filter(t => t.completed).length;
+        document.getElementById('tasksStats').innerText = `总共 ${totalTasks} 个任务 · ${completedTasks} 已完成`;
+        
+        // 3. 今日任务统计
+        let todayTasks = tasks.filter(t => t.date === todayStr);
+        let todayTotal = todayTasks.length;
+        let todayCompleted = todayTasks.filter(t => t.completed).length;
+        let todayRemaining = todayTotal - todayCompleted;
+        
+        document.getElementById('todayTotal').innerText = todayTotal;
+        document.getElementById('todayCompleted').innerText = todayCompleted;
+        document.getElementById('todayRemaining').innerText = todayRemaining;
+        
+        // 更新进度条和圆环
+        let percent = todayTotal === 0 ? 0 : Math.round((todayCompleted / todayTotal) * 100);
+        document.getElementById('circlePercent').innerText = percent + '%';
+        document.getElementById('progressFill').style.width = percent + '%';
+        
+        // 圆环角度
+        let angle = percent * 3.6;
+        document.getElementById('circleFill').style.background = `conic-gradient(#0284c7 ${angle}deg, #e0f2fe ${angle}deg)`;
+        
+        // 4. 四象限统计（未完成的任务）
+        let ui = tasks.filter(t => !t.completed && t.quadrant === 'urgent-important').length;
+        let inn = tasks.filter(t => !t.completed && t.quadrant === 'important-noturgent').length;
+        let un = tasks.filter(t => !t.completed && t.quadrant === 'urgent-notimportant').length;
+        let nn = tasks.filter(t => !t.completed && t.quadrant === 'notimportant-noturgent').length;
+        
+        document.getElementById('qUI').innerText = ui;
+        document.getElementById('qIN').innerText = inn;
+        document.getElementById('qUN').innerText = un;
+        document.getElementById('qNN').innerText = nn;
+        
+        // 5. 最近5件物品
+        let recentItems = [...items].sort((a,b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')).slice(0,5);
+        let itemsHtml = '';
+        if (recentItems.length === 0) {
+            itemsHtml = '<div class="preview-item" style="color:#94a3b8;">暂无物品，快去添加</div>';
+        } else {
+            recentItems.forEach(item => {
+                itemsHtml += `
+                    <div class="preview-item">
+                        <span class="dot-blue"></span>
+                        <span class="preview-name">${item.name}</span>
+                        <span class="preview-detail">${item.location || ''}</span>
+                    </div>
+                `;
+            });
+        }
+        document.getElementById('recentItems').innerHTML = itemsHtml;
+        
+        // 6. 紧急重要任务预览
+        let urgentTasks = tasks.filter(t => !t.completed && t.quadrant === 'urgent-important').slice(0,3);
+        let urgentHtml = '';
+        if (urgentTasks.length === 0) {
+            urgentHtml = '<div class="preview-item" style="color:#94a3b8;">没有紧急重要任务</div>';
+        } else {
+            urgentTasks.forEach(task => {
+                urgentHtml += `
+                    <div class="preview-item">
+                        <span class="dot-red"></span>
+                        <span class="preview-name">${task.title}</span>
+                        <span class="preview-detail">${task.date || ''}</span>
+                    </div>
+                `;
+            });
+        }
+        document.getElementById('urgentTasks').innerHTML = urgentHtml;
+    }
+
+    // 初始化
+    updateAllStats();
+    
+    // 每隔5秒自动刷新
+    setInterval(updateAllStats, 5000);
+</script>
+
+</body>
+</html>
+```

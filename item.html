@@ -1,103 +1,212 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>物品管理 · MyLife</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: #f3f4f6; padding: 16px; padding-bottom: 80px; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        h1 { font-size: 24px; color: #1f2937; }
-        .add-btn { background: #3b82f6; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .search-box { width: 100%; padding: 12px 16px; border: none; border-radius: 30px; background: white; margin-bottom: 20px; font-size: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .empty-state { text-align: center; color: #9ca3af; margin-top: 80px; }
-        .item-card { background: white; border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-left: 5px solid #3b82f6; }
-        .item-name { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
-        .item-location { color: #4b5563; margin-bottom: 6px; font-size: 15px; }
-        .item-desc { color: #6b7280; font-size: 14px; margin-bottom: 8px; }
-        .item-footer { display: flex; justify-content: space-between; align-items: center; color: #9ca3af; font-size: 12px; margin-top: 8px; }
-        .delete-btn { color: #ef4444; background: none; border: none; font-size: 18px; cursor: pointer; padding: 4px 8px; }
-        .edit-link { text-decoration: none; color: inherit; margin-right: 12px; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 24px; display: flex; justify-content: space-around; border-top: 1px solid #e5e7eb; }
-        .nav-item { text-align: center; color: #6b7280; text-decoration: none; font-size: 14px; }
-        .nav-item.active { color: #3b82f6; }
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        'urgent-red': '#ae0d0d',
+                        'important-yellow': '#fff70b',
+                        'delegate-orange': '#ffb300',
+                        'ignore-green': '#11ac06',
+                        'background-light': '#f8fafc',
+                        'background-dark': '#0f172a',
+                    },
+                    fontFamily: {
+                        display: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .no-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
     </style>
 </head>
-<body>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+    <div class="relative flex h-screen w-full flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="flex items-center justify-between px-4 md:px-8 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-2xl">arrow_back</span>
+                </a>
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">inventory_2</span>
+                    我的物品
+                </h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="add-item.html" class="bg-primary text-white p-2 rounded-full hover:bg-primary/90 transition-colors">
+                    <span class="material-symbols-outlined">add</span>
+                </a>
+            </div>
+        </header>
 
-<div class="header">
-    <a href="index.html" style="text-decoration:none; color:#1f2937; font-size:28px;">←</a>
-    <h1>📦 我的物品</h1>
-    <a href="add-item.html" class="add-btn">+</a>
-</div>
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto pb-24 md:pb-8">
+            <div class="max-w-[1024px] mx-auto p-4 md:p-8 space-y-6">
+                <!-- Search Bar -->
+                <div class="relative group">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400">search</span>
+                    <input type="text" id="searchInput" 
+                           class="w-full pl-12 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
+                           placeholder="搜物品名称或位置..."
+                           onkeyup="renderList()">
+                </div>
 
-<input type="text" id="searchInput" class="search-box" placeholder="🔍 搜物品名称或位置..." onkeyup="renderList()">
+                <!-- Items List -->
+                <div id="itemList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Items will be dynamically inserted here -->
+                </div>
 
-<div id="itemList"></div>
+                <!-- Empty State (hidden by default) -->
+                <div id="emptyState" class="hidden flex flex-col items-center justify-center py-20 text-center">
+                    <span class="material-symbols-outlined text-6xl text-slate-300 dark:text-slate-700 mb-4">inventory</span>
+                    <h3 class="text-xl font-semibold text-slate-500 dark:text-slate-400 mb-2">还没有物品</h3>
+                    <p class="text-slate-400 dark:text-slate-500 mb-6">点击右上角添加按钮创建你的第一个物品</p>
+                    <a href="add-item.html" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors">
+                        添加物品
+                    </a>
+                </div>
+            </div>
+        </main>
 
-<div class="bottom-nav">
-    <a href="index.html" class="nav-item">🏠 首页</a>
-    <a href="items.html" class="nav-item active">📦 物品</a>
-    <a href="tasks.html" class="nav-item">✅ 任务</a>
-</div>
+        <!-- Bottom Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-2 shrink-0 z-50">
+            <div class="max-w-[600px] mx-auto flex items-center justify-around">
+                <a href="index.html" class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="text-xs">首页</span>
+                </a>
+                <a href="item.html" class="flex flex-col items-center gap-1 p-2 text-primary">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="text-xs">物品</span>
+                </a>
+                <a href="task.html" class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">task</span>
+                    <span class="text-xs">任务</span>
+                </a>
+                <a href="#" class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-xs">设置</span>
+                </a>
+            </div>
+        </nav>
+    </div>
 
-<script>
-    function getItems() {
-        let data = localStorage.getItem('mylife_items');
-        return data ? JSON.parse(data) : [];
-    }
-
-    function saveItems(items) {
-        localStorage.setItem('mylife_items', JSON.stringify(items));
-    }
-
-    function deleteItem(id) {
-        if (confirm('删除这件物品？')) {
-            let items = getItems();
-            items = items.filter(item => item.id != id);
-            saveItems(items);
-            renderList();
+    <script>
+        // Item Management Functions
+        function getItems() {
+            let data = localStorage.getItem('mylife_items');
+            return data ? JSON.parse(data) : [];
         }
-    }
 
-    function renderList() {
-        let items = getItems();
-        let keyword = document.getElementById('searchInput').value.toLowerCase();
-        
-        let filtered = items.filter(item => 
-            item.name.toLowerCase().includes(keyword) || 
-            (item.location && item.location.toLowerCase().includes(keyword))
-        );
-        
-        filtered.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+        function saveItems(items) {
+            localStorage.setItem('mylife_items', JSON.stringify(items));
+        }
 
-        let html = '';
-        if (filtered.length === 0) {
-            html = '<div class="empty-state">📭 没有物品，点击➕添加</div>';
-        } else {
-            filtered.forEach(item => {
-                html += `
-                    <div class="item-card">
-                        <div class="item-name">📌 ${item.name}</div>
-                        <div class="item-location">📍 ${item.location || '未填位置'}</div>
-                        ${item.description ? `<div class="item-desc">📝 ${item.description}</div>` : ''}
-                        <div class="item-footer">
-                            <span>⏱️ ${item.updatedAt || ''}</span>
-                            <div>
-                                <a href="add-item.html?id=${item.id}" class="edit-link">✏️</a>
-                                <button class="delete-btn" onclick="deleteItem(${item.id})">🗑️</button>
+        function deleteItem(id) {
+            if (confirm('删除这件物品？')) {
+                let items = getItems();
+                items = items.filter(item => item.id != id);
+                saveItems(items);
+                renderList();
+            }
+        }
+
+        function renderList() {
+            let items = getItems();
+            let keyword = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = items.filter(item => 
+                item.name.toLowerCase().includes(keyword) || 
+                (item.location && item.location.toLowerCase().includes(keyword))
+            );
+            
+            filtered.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+            let itemList = document.getElementById('itemList');
+            let emptyState = document.getElementById('emptyState');
+            
+            if (filtered.length === 0) {
+                itemList.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                
+                let html = '';
+                filtered.forEach(item => {
+                    const updatedTime = item.updatedAt ? new Date(item.updatedAt).toLocaleDateString('zh-Hant') : '未更新';
+                    
+                    html += `
+                        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary">inventory</span>
+                                    <h3 class="font-semibold text-lg">${item.name}</h3>
+                                </div>
+                                <div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <a href="add-item.html?id=${item.id}" class="text-slate-500 hover:text-primary transition-colors p-1">
+                                        <span class="material-symbols-outlined text-sm">edit</span>
+                                    </a>
+                                    <button onclick="deleteItem(${item.id})" class="text-slate-500 hover:text-red-500 transition-colors p-1">
+                                        <span class="material-symbols-outlined text-sm">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
+                                    <span class="material-symbols-outlined text-sm">location_on</span>
+                                    <span>${item.location || '未填位置'}</span>
+                                </div>
+                                ${item.description ? `
+                                <div class="flex items-start gap-2 text-slate-600 dark:text-slate-300 text-sm">
+                                    <span class="material-symbols-outlined text-sm mt-0.5">description</span>
+                                    <span class="flex-1">${item.description}</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <span class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">schedule</span>
+                                    ${updatedTime}
+                                </span>
+                                <span class="text-xs px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                    物品
+                                </span>
                             </div>
                         </div>
-                    </div>
-                `;
-            });
+                    `;
+                });
+                
+                itemList.innerHTML = html;
+            }
         }
-        document.getElementById('itemList').innerHTML = html;
-    }
 
-    renderList();
-</script>
-
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderList();
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#35bde2",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "urgent-important": "#ef4444",
+                        "important-not-urgent": "#f59e0b",
+                        "urgent-not-important": "#3b82f6",
+                        "not-urgent-not-important": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+            .filled-icon {
+                font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+        }
+    </style>
+<title>✅ 四象限任務 - MyLife</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen pb-20">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold flex items-center gap-2">
+<span class="text-primary">✅</span> 四象限任務
+                </h1>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full bg-primary text-white hover:bg-opacity-90 transition-all shadow-lg shadow-primary/20 active:scale-95">
+<span class="material-symbols-outlined">add</span>
+</button>
+</header>
+<nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-[73px] z-40 overflow-x-auto no-scrollbar">
+<div class="flex px-4 min-w-max">
+<a class="flex items-center px-4 py-4 border-b-2 border-primary text-primary font-bold text-sm" href="#">全部</a>
+<a class="flex items-center px-4 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-sm whitespace-nowrap" href="#">⚡緊急重要</a>
+<a class="flex items-center px-4 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-sm whitespace-nowrap" href="#">📅重要不緊急</a>
+<a class="flex items-center px-4 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-sm whitespace-nowrap" href="#">🔥緊急不重要</a>
+<a class="flex items-center px-4 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-sm whitespace-nowrap" href="#">🗑️不重要不緊急</a>
+</div>
+</nav>
+<main class="max-w-4xl mx-auto w-full px-4 py-6">
+<div class="space-y-4">
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex gap-4 group hover:shadow-md transition-shadow">
+<div class="pt-1">
+<button class="size-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px] opacity-0 hover:opacity-100 transition-opacity">check</span>
+</button>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-start justify-between">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">完成產品發佈簡報</h3>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">整理週五會議所需的所有數據圖表與市場分析報告。</p>
+<div class="flex flex-wrap items-center gap-3 pt-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">⚡ 緊急重要</span>
+<div class="flex items-center gap-1 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span>2024-11-20</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex gap-4 group">
+<div class="pt-1">
+<button class="size-6 rounded-full border-2 border-primary bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px] filled-icon">check</span>
+</button>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-start justify-between">
+<h3 class="font-bold text-slate-400 dark:text-slate-500 text-lg line-through">每週健身計畫</h3>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<p class="text-sm text-slate-400 dark:text-slate-500">週三晚上的重訓課程，包含核心訓練與有氧。</p>
+<div class="flex flex-wrap items-center gap-3 pt-1 opacity-60">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">📅 重要不緊急</span>
+<div class="flex items-center gap-1 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span>2024-11-21</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex gap-4 group">
+<div class="pt-1">
+<button class="size-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px] opacity-0">check</span>
+</button>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-start justify-between">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">回覆一般詢問信件</h3>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">清理收件匣中標註為低優先權的客戶詢問。</p>
+<div class="flex flex-wrap items-center gap-3 pt-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">🔥 緊急不重要</span>
+<div class="flex items-center gap-1 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span>今天</span>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden flex flex-col items-center justify-center py-20 px-6 text-center space-y-4">
+<div class="size-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-slate-400">assignment_late</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 font-medium">沒有任務，點擊➕添加</p>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-2 z-50">
+<div class="max-w-md mx-auto flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">首頁</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-primary" href="#">
+<span class="material-symbols-outlined filled-icon">task_alt</span>
+<span class="text-[10px] font-bold">任務</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">團隊</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-[10px] font-medium">報告</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">設定</span>
+</a>
+</div>
+</nav>
+</div>
+
+</body></html>

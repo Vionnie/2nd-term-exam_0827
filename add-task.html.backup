@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加任务 · 四象限</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+        body { background: #f3f4f6; padding: 16px; }
+        .header { display: flex; align-items: center; margin-bottom: 20px; }
+        .back-btn { font-size: 28px; text-decoration: none; color: #1f2937; margin-right: 16px; }
+        h2 { font-size: 22px; }
+        .form-card { background: white; border-radius: 24px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #4b5563; font-weight: 500; }
+        input, textarea, select { width: 100%; padding: 14px; border: 1px solid #e5e7eb; border-radius: 16px; font-size: 16px; background: #f9fafb; }
+        textarea { min-height: 80px; resize: vertical; }
+        
+        /* 四象限选择 */
+        .quadrant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 24px; }
+        .quadrant-option { padding: 20px 12px; border-radius: 20px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+        .quadrant-option.selected { border: 2px solid #10b981; transform: scale(1.02); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .quadrant-option .emoji { font-size: 28px; margin-bottom: 8px; }
+        .quadrant-option .title { font-weight: 600; margin-bottom: 4px; }
+        .quadrant-option .desc { font-size: 12px; color: #6b7280; }
+        
+        .q-urgent-important { background: #fee2e2; color: #b91c1c; }
+        .q-important-noturgent { background: #fef3c7; color: #92400e; }
+        .q-urgent-notimportant { background: #ffe4e6; color: #9d174d; }
+        .q-notimportant-noturgent { background: #e0e7ff; color: #3730a3; }
+        
+        .button-group { display: flex; gap: 12px; margin-top: 24px; }
+        .save-btn { flex: 2; background: #10b981; color: white; border: none; padding: 16px; border-radius: 30px; font-size: 18px; font-weight: 500; cursor: pointer; }
+        .cancel-btn { flex: 1; background: #e5e7eb; color: #1f2937; border: none; padding: 16px; border-radius: 30px; font-size: 18px; text-decoration: none; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="task.html" class="back-btn">←</a>
+    <h2>添加任务</h2>
+</div>
+
+<div class="form-card">
+    <div class="form-group">
+        <label>📝 任务内容</label>
+        <input type="text" id="taskTitle" placeholder="例如：准备考试复习资料" autocomplete="off">
+    </div>
+    
+    <div class="form-group">
+        <label>📋 详细描述（可选）</label>
+        <textarea id="taskDesc" placeholder="具体要做什么..."></textarea>
+    </div>
+    
+    <div class="form-group">
+        <label>📅 日期</label>
+        <input type="date" id="taskDate">
+    </div>
+    
+    <label>⚡ 重要紧急程度</label>
+    <div class="quadrant-grid">
+        <div class="quadrant-option q-urgent-important" data-quadrant="urgent-important" onclick="selectQuadrant(this)">
+            <div class="emoji">⚡</div>
+            <div class="title">紧急重要</div>
+            <div class="desc">马上做！</div>
+        </div>
+        <div class="quadrant-option q-important-noturgent" data-quadrant="important-noturgent" onclick="selectQuadrant(this)">
+            <div class="emoji">📅</div>
+            <div class="title">重要不紧急</div>
+            <div class="desc">计划做</div>
+        </div>
+        <div class="quadrant-option q-urgent-notimportant" data-quadrant="urgent-notimportant" onclick="selectQuadrant(this)">
+            <div class="emoji">🔥</div>
+            <div class="title">紧急不重要</div>
+            <div class="desc">让别人做</div>
+        </div>
+        <div class="quadrant-option q-notimportant-noturgent" data-quadrant="notimportant-noturgent" onclick="selectQuadrant(this)">
+            <div class="emoji">🗑️</div>
+            <div class="title">不重要不紧急</div>
+            <div class="desc">尽量不做</div>
+        </div>
+    </div>
+    
+    <div class="button-group">
+        <button class="save-btn" onclick="saveTask()">保存</button>
+        <a href="task.html" class="cancel-btn">取消</a>
+    </div>
+</div>
+
+<script>
+    let selectedQuadrant = 'urgent-important'; // 默认选中第一个
+    
+    // 选择象限
+    function selectQuadrant(element) {
+        document.querySelectorAll('.quadrant-option').forEach(el => {
+            el.classList.remove('selected');
+        });
+        element.classList.add('selected');
+        selectedQuadrant = element.dataset.quadrant;
+    }
+    
+    // 默认选中紧急重要
+    window.onload = function() {
+        document.querySelector('.quadrant-option').classList.add('selected');
+        
+        // 设置默认日期为今天
+        let today = new Date();
+        let year = today.getFullYear();
+        let month = String(today.getMonth() + 1).padStart(2, '0');
+        let day = String(today.getDate()).padStart(2, '0');
+        document.getElementById('taskDate').value = `${year}-${month}-${day}`;
+    }
+    
+    // 获取任务
+    function getTasks() {
+        let data = localStorage.getItem('mylife_tasks');
+        return data ? JSON.parse(data) : [];
+    }
+    
+    // 保存任务
+    function saveTasks(tasks) {
+        localStorage.setItem('mylife_tasks', JSON.stringify(tasks));
+    }
+    
+    // 保存新任务
+    function saveTask() {
+        let title = document.getElementById('taskTitle').value.trim();
+        if (!title) {
+            alert('请输入任务内容');
+            return;
+        }
+        
+        let tasks = getTasks();
+        let newTask = {
+            id: Date.now(),
+            title: title,
+            desc: document.getElementById('taskDesc').value.trim(),
+            date: document.getElementById('taskDate').value,
+            quadrant: selectedQuadrant,  // 保存象限
+            completed: false
+        };
+        
+        tasks.push(newTask);
+        saveTasks(tasks);
+        window.location.href = 'task.html';
+    }
+</script>
+
+</body>
+</html>

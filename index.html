@@ -1,159 +1,387 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>MyLife · 个人管家</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: #f3f4f6; padding: 16px; padding-bottom: 80px; }
-        .header { margin-bottom: 24px; }
-        .date { color: #6b7280; font-size: 14px; margin-top: 4px; }
-        h1 { font-size: 28px; color: #1f2937; }
-        
-        .card-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
-        .big-card { background: white; border-radius: 24px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-decoration: none; color: inherit; display: block; }
-        .big-card-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-        .big-card-stats { color: #6b7280; font-size: 15px; }
-        .items-card { border-left: 5px solid #3b82f6; }
-        .tasks-card { border-left: 5px solid #10b981; }
-        
-        .section-title { font-size: 18px; font-weight: 600; margin: 20px 0 12px 0; color: #374151; }
-        
-        .preview-list { background: white; border-radius: 20px; padding: 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-        .preview-item { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; }
-        .preview-item:last-child { border-bottom: none; }
-        .preview-name { flex: 1; font-size: 16px; }
-        .preview-detail { color: #9ca3af; font-size: 14px; }
-        .dot-blue { width: 8px; height: 8px; background: #3b82f6; border-radius: 50%; margin-right: 12px; }
-        .dot-green { width: 8px; height: 8px; background: #10b981; border-radius: 50%; margin-right: 12px; }
-        .task-checkbox { width: 20px; height: 20px; border: 2px solid #d1d5db; border-radius: 50%; margin-right: 12px; }
-        .task-completed { background: #10b981; border-color: #10b981; position: relative; }
-        .task-completed::after { content: "✓"; color: white; position: absolute; left: 3px; top: -2px; font-size: 14px; }
-        
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 24px; display: flex; justify-content: space-around; border-top: 1px solid #e5e7eb; }
-        .nav-item { text-align: center; color: #6b7280; text-decoration: none; font-size: 14px; }
-        .nav-item.active { color: #3b82f6; font-weight: 500; }
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        :root {
+            --primary: #35bde2;
+        }
+        @layer base {
+            body {
+                @apply bg-[#f8fafc] text-slate-900 font-['Inter',_sans-serif];
+            }
+        }
     </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#35bde2",
+                    },
+                },
+            },
+        }
+    </script>
+    <title>MyLife · 个人管家</title>
 </head>
-<body>
-
-<div class="header">
-    <h1>👋 我的生活管家</h1>
-    <div class="date" id="todayDate"></div>
-</div>
-
-<div class="card-grid">
-    <a href="items.html" class="big-card items-card">
-        <div class="big-card-title">
-            <span>📦</span> 我的物品
+<body class="pb-24">
+<div class="relative flex min-h-screen w-full flex-col">
+    <header class="sticky top-0 z-50 flex items-center justify-between px-6 md:px-20 py-4 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="flex flex-col">
+            <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-3xl font-bold">all_inclusive</span>
+                <h1 class="text-2xl font-black tracking-tight text-slate-900">MyLife</h1>
+            </div>
+            <p class="text-[10px] text-slate-400 font-medium tracking-widest uppercase ml-1">Home Inventory & Tasks</p>
         </div>
-        <div class="big-card-stats" id="itemsStats">加载中...</div>
-    </a>
-    
-    <a href="tasks.html" class="big-card tasks-card">
-        <div class="big-card-title">
-            <span>✅</span> 我的任务
+        <div class="flex items-center gap-4">
+            <div class="hidden md:flex flex-col items-end">
+                <span class="text-sm font-bold text-slate-700" id="todayDate">2024年5月24日</span>
+                <span class="text-xs text-slate-400" id="todayWeekday">星期五</span>
+            </div>
+            <div class="size-10 rounded-full bg-slate-200 bg-cover bg-center border-2 border-white shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCctYXUFE03hVKUfA5fXF6VXiqP4R36poTQDzSlg7z2mh5Kv9e8UvL39Jp29n0r3fITFZvQGmdn47ShM99yzZxJNzj_ASg53TzykXaDP8t7nG396jYLJVq64sPX2qV4ff14FofrxK8cG1dZneknKWoOecd36xXSjrVV9LqnTPKecIKgUDV_680NIPlwpmd4QhwiuO8JplGaSQmI7b2K704aHtA6o_2LJPqNuP-L1PP5kVcm2kbygefxAIiHAg8zG_q3jxsfywdsuEA')"></div>
         </div>
-        <div class="big-card-stats" id="tasksStats">加载中...</div>
-    </a>
-</div>
+    </header>
+    <main class="mx-auto w-full max-w-[1200px] px-6 py-8">
+        <!-- 进度圆环和统计 -->
+        <section class="mb-12 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm flex flex-col md:flex-row items-center gap-12">
+            <div class="relative flex items-center justify-center">
+                <svg class="w-48 h-48 transform -rotate-90">
+                    <circle class="text-slate-100" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+                    <circle class="text-primary" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.6" stroke-dashoffset="502.6" stroke-width="12" id="circleFillSvg"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-4xl font-black text-slate-900" id="circlePercent">0%</span>
+                    <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">今日進度</span>
+                </div>
+            </div>
+            <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-6 w-full">
+                <div class="bg-slate-50 p-6 rounded-2xl flex flex-col gap-1">
+                    <span class="text-slate-500 text-sm font-medium">今日任务</span>
+                    <span class="text-3xl font-black text-slate-900" id="todayTotal">0</span>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl flex flex-col gap-1 border-b-4 border-primary/20">
+                    <span class="text-slate-500 text-sm font-medium">已完成</span>
+                    <span class="text-3xl font-black text-primary" id="todayCompleted">0</span>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl flex flex-col gap-1">
+                    <span class="text-slate-500 text-sm font-medium">剩余任务</span>
+                    <span class="text-3xl font-black text-slate-900" id="todayRemaining">0</span>
+                </div>
+            </div>
+        </section>
 
-<div class="section-title">📋 最近添加的物品</div>
-<div class="preview-list" id="recentItems">
-    <div style="padding: 16px; text-align: center; color: #9ca3af;">加载中...</div>
-</div>
+        <!-- 物品和任务卡片 -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <a href="item.html" class="group bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all cursor-pointer relative overflow-hidden">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-3 bg-blue-50 rounded-2xl text-primary">
+                        <span class="material-symbols-outlined text-3xl">inventory_2</span>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_outward</span>
+                </div>
+                <h3 class="text-2xl font-black mb-2">📦 我的物品</h3>
+                <p class="text-slate-500 font-medium" id="itemsStats">已存 0 件物品</p>
+                <div class="absolute bottom-0 right-0 w-32 h-32 bg-primary/5 rounded-tl-full -mr-16 -mb-16"></div>
+            </a>
+            <a href="task.html" class="group bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all cursor-pointer relative overflow-hidden">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-3 bg-emerald-50 rounded-2xl text-emerald-500">
+                        <span class="material-symbols-outlined text-3xl">task_alt</span>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-300 group-hover:text-emerald-500 transition-colors">arrow_outward</span>
+                </div>
+                <h3 class="text-2xl font-black mb-2">✅ 我的任務</h3>
+                <p class="text-slate-500 font-medium" id="tasksStats">总共 0 个任务 · 0 已完成</p>
+                <div class="absolute bottom-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-tl-full -mr-16 -mb-16"></div>
+            </a>
+        </section>
 
-<div class="section-title">⏰ 今天要做的任务</div>
-<div class="preview-list" id="todayTasks">
-    <div style="padding: 16px; text-align: center; color: #9ca3af;">加载中...</div>
-</div>
+        <!-- 四象限预览 -->
+        <section class="mb-12">
+            <div class="flex items-end justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl font-black flex items-center gap-2">📊 任务四象限</h2>
+                    <p class="text-slate-400 text-sm mt-1">点击卡片查看详情</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-[#ae0d0d] p-6 rounded-3xl text-white shadow-lg shadow-red-900/10 flex flex-col justify-between min-h-[160px] cursor-pointer hover:scale-[1.02] transition-transform" onclick="location.href='task.html?filter=urgent-important'">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xl font-black mb-1">⚡ 紧急重要</h4>
+                            <p class="text-white/80 text-sm font-medium">马上做</p>
+                        </div>
+                        <span class="text-4xl font-black opacity-40" id="qUI">0</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold bg-white/20 w-fit px-3 py-1 rounded-full">
+                        HIGH PRIORITY
+                    </div>
+                </div>
+                <div class="bg-[#fff70b] p-6 rounded-3xl text-slate-800 shadow-lg shadow-yellow-900/5 flex flex-col justify-between min-h-[160px] cursor-pointer hover:scale-[1.02] transition-transform" onclick="location.href='task.html?filter=important-noturgent'">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xl font-black mb-1">📅 重要不紧急</h4>
+                            <p class="text-slate-600 text-sm font-medium">计划做</p>
+                        </div>
+                        <span class="text-4xl font-black opacity-30" id="qIN">0</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold bg-black/5 w-fit px-3 py-1 rounded-full text-slate-700">
+                        SCHEDULED
+                    </div>
+                </div>
+                <div class="bg-[#ffb300] p-6 rounded-3xl text-white shadow-lg shadow-orange-900/10 flex flex-col justify-between min-h-[160px] cursor-pointer hover:scale-[1.02] transition-transform" onclick="location.href='task.html?filter=urgent-notimportant'">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xl font-black mb-1">🔥 紧急不重要</h4>
+                            <p class="text-white/80 text-sm font-medium">让别人做</p>
+                        </div>
+                        <span class="text-4xl font-black opacity-40" id="qUN">0</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold bg-white/20 w-fit px-3 py-1 rounded-full">
+                        DELEGATE
+                    </div>
+                </div>
+                <div class="bg-[#11ac06] p-6 rounded-3xl text-white shadow-lg shadow-green-900/10 flex flex-col justify-between min-h-[160px] cursor-pointer hover:scale-[1.02] transition-transform" onclick="location.href='task.html?filter=notimportant-noturgent'">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xl font-black mb-1">🗑️ 不重要不紧急</h4>
+                            <p class="text-white/80 text-sm font-medium">尽量不做</p>
+                        </div>
+                        <span class="text-4xl font-black opacity-40" id="qNN">0</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold bg-white/20 w-fit px-3 py-1 rounded-full">
+                        LOW PRIORITY
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<div class="bottom-nav">
-    <a href="index.html" class="nav-item active">🏠 首页</a>
-    <a href="items.html" class="nav-item">📦 物品</a>
-    <a href="tasks.html" class="nav-item">✅ 任务</a>
+        <!-- 最近添加的物品和紧急重要任务 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            <section>
+                <h2 class="text-xl font-black mb-6 flex items-center gap-2">📋 最近添加的物品</h2>
+                <div class="space-y-3" id="recentItems">
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="size-12 rounded-xl bg-slate-100 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-slate-400">package</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-800">加载中...</h4>
+                            <p class="text-xs text-slate-400">请稍候</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h2 class="text-xl font-black mb-6 flex items-center gap-2">⚡ 紧急重要任务</h2>
+                <div class="space-y-3" id="urgentTasks">
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="size-10 rounded-full border-2 border-red-500 flex items-center justify-center text-red-500">
+                            <span class="material-symbols-outlined text-sm">priority_high</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-800">加载中...</h4>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-500 text-[10px] font-black uppercase">未完成</span>
+                                <span class="text-[10px] text-slate-400">请稍候</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-100 py-12 mb-20">
+        <div class="max-w-[1200px] mx-auto px-6 text-center">
+            <p class="text-slate-400 text-xs font-bold tracking-widest">
+                MADE WITH <span class="text-primary">💙</span> BY Leah、Vionnie
+            </p>
+            <p class="text-slate-300 text-[10px] mt-2 uppercase tracking-tighter">© 2024 MYLIFE APP ALL RIGHTS RESERVED</p>
+        </div>
+    </footer>
+
+    <!-- 底部导航 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-slate-100 px-6 py-3 flex justify-around items-center z-50">
+        <a class="flex flex-col items-center gap-1 text-primary" href="index.html">
+            <span class="material-symbols-outlined fill-1">home</span>
+            <span class="text-[10px] font-bold">首頁</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="item.html">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="text-[10px] font-bold">物品</span>
+        </a>
+        <div class="-mt-12">
+            <a href="add-task.html" class="bg-primary text-white size-14 rounded-full shadow-lg shadow-primary/40 flex items-center justify-center border-4 border-white">
+                <span class="material-symbols-outlined text-3xl">add</span>
+            </a>
+        </div>
+        <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="task.html">
+            <span class="material-symbols-outlined">checklist</span>
+            <span class="text-[10px] font-bold">任務</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-bold">設定</span>
+        </a>
+    </nav>
 </div>
 
 <script>
-    // 显示今天日期
-    let today = new Date();
-    let year = today.getFullYear();
-    let month = String(today.getMonth() + 1).padStart(2, '0');
-    let day = String(today.getDate()).padStart(2, '0');
-    document.getElementById('todayDate').innerText = `${year}年${month}月${day}`;
+    // ================== 工具函数 ==================
+    function getTodayStr() {
+        let today = new Date();
+        let year = today.getFullYear();
+        let month = String(today.getMonth() + 1).padStart(2, '0');
+        let day = String(today.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
 
-    // 读取物品数据
+    function getChineseWeekday() {
+        const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        return weekdays[new Date().getDay()];
+    }
+
+    // 显示今天日期
+    document.getElementById('todayDate').innerText = getTodayStr();
+    document.getElementById('todayWeekday').innerText = getChineseWeekday();
+
+    // ================== 读取数据 ==================
     function getItems() {
         let data = localStorage.getItem('mylife_items');
         return data ? JSON.parse(data) : [];
     }
 
-    // 读取任务数据
     function getTasks() {
         let data = localStorage.getItem('mylife_tasks');
         return data ? JSON.parse(data) : [];
     }
 
-    // 更新首页统计
-    function updateStats() {
+    // ================== 更新所有统计 ==================
+    function updateAllStats() {
         let items = getItems();
         let tasks = getTasks();
+        let todayStr = getTodayStr();
         
-        // 物品统计
+        // 1. 物品统计
         document.getElementById('itemsStats').innerText = `已存 ${items.length} 件物品`;
         
-        // 任务统计
-        let todayTasks = tasks.filter(t => {
-            if (t.completed) return false;
-            if (!t.date) return true; // 没有日期的默认今天
-            return t.date === `${year}-${month}-${day}`;
-        });
-        document.getElementById('tasksStats').innerText = `今天还有 ${todayTasks.length} 项待办`;
+        // 2. 任务总数统计
+        let totalTasks = tasks.length;
+        let completedTasks = tasks.filter(t => t.completed).length;
+        document.getElementById('tasksStats').innerText = `总共 ${totalTasks} 个任务 · ${completedTasks} 已完成`;
         
-        // 最近5件物品
+        // 3. 今日任务统计
+        let todayTasks = tasks.filter(t => t.date === todayStr);
+        let todayTotal = todayTasks.length;
+        let todayCompleted = todayTasks.filter(t => t.completed).length;
+        let todayRemaining = todayTotal - todayCompleted;
+        
+        document.getElementById('todayTotal').innerText = todayTotal;
+        document.getElementById('todayCompleted').innerText = todayCompleted;
+        document.getElementById('todayRemaining').innerText = todayRemaining;
+        
+        // 更新进度条和圆环
+        let percent = todayTotal === 0 ? 0 : Math.round((todayCompleted / todayTotal) * 100);
+        document.getElementById('circlePercent').innerText = percent + '%';
+        
+        // 更新SVG圆环
+        let circleFill = document.getElementById('circleFillSvg');
+        let dashOffset = 502.6 - (percent / 100) * 502.6;
+        circleFill.style.strokeDashoffset = dashOffset;
+        
+        // 4. 四象限统计（未完成的任务）
+        let ui = tasks.filter(t => !t.completed && t.quadrant === 'urgent-important').length;
+        let inn = tasks.filter(t => !t.completed && t.quadrant === 'important-noturgent').length;
+        let un = tasks.filter(t => !t.completed && t.quadrant === 'urgent-notimportant').length;
+        let nn = tasks.filter(t => !t.completed && t.quadrant === 'notimportant-noturgent').length;
+        
+        document.getElementById('qUI').innerText = ui;
+        document.getElementById('qIN').innerText = inn;
+        document.getElementById('qUN').innerText = un;
+        document.getElementById('qNN').innerText = nn;
+        
+        // 5. 最近5件物品
         let recentItems = [...items].sort((a,b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')).slice(0,5);
         let itemsHtml = '';
         if (recentItems.length === 0) {
-            itemsHtml = '<div class="preview-item" style="color:#9ca3af;">暂无物品，快去添加</div>';
+            itemsHtml = `
+                <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="size-12 rounded-xl bg-slate-100 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-slate-400">package</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-slate-800">暂无物品</h4>
+                        <p class="text-xs text-slate-400">快去添加物品</p>
+                    </div>
+                </div>
+            `;
         } else {
             recentItems.forEach(item => {
                 itemsHtml += `
-                    <div class="preview-item">
-                        <span class="dot-blue"></span>
-                        <span class="preview-name">${item.name}</span>
-                        <span class="preview-detail">${item.location || ''}</span>
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="size-12 rounded-xl bg-slate-100 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-slate-400">package</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-800">${item.name}</h4>
+                            <p class="text-xs text-slate-400">${item.location || '未填位置'} · ${item.updatedAt || ''}</p>
+                        </div>
                     </div>
                 `;
             });
         }
         document.getElementById('recentItems').innerHTML = itemsHtml;
         
-        // 今天任务
-        let todayList = tasks.filter(t => {
-            if (t.completed) return false;
-            if (!t.date) return true;
-            return t.date === `${year}-${month}-${day}`;
-        }).slice(0,5);
-        
-        let tasksHtml = '';
-        if (todayList.length === 0) {
-            tasksHtml = '<div class="preview-item" style="color:#9ca3af;">今天没有待办任务</div>';
+        // 6. 紧急重要任务预览
+        let urgentTasks = tasks.filter(t => !t.completed && t.quadrant === 'urgent-important').slice(0,3);
+        let urgentHtml = '';
+        if (urgentTasks.length === 0) {
+            urgentHtml = `
+                <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="size-10 rounded-full border-2 border-red-500 flex items-center justify-center text-red-500">
+                        <span class="material-symbols-outlined text-sm">priority_high</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-slate-800">没有紧急重要任务</h4>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-500 text-[10px] font-black uppercase">未完成</span>
+                            <span class="text-[10px] text-slate-400">放松一下</span>
+                        </div>
+                    </div>
+                </div>
+            `;
         } else {
-            todayList.forEach(task => {
-                tasksHtml += `
-                    <div class="preview-item">
-                        <span class="dot-green"></span>
-                        <span class="preview-name">${task.title}</span>
+            urgentTasks.forEach(task => {
+                urgentHtml += `
+                    <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="size-10 rounded-full border-2 border-red-500 flex items-center justify-center text-red-500">
+                            <span class="material-symbols-outlined text-sm">priority_high</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-800">${task.title}</h4>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-500 text-[10px] font-black uppercase">未完成</span>
+                                <span class="text-[10px] text-slate-400">截止日期: ${task.date || '未设置'}</span>
+                            </div>
+                        </div>
                     </div>
                 `;
             });
         }
-        document.getElementById('todayTasks').innerHTML = tasksHtml;
+        document.getElementById('urgentTasks').innerHTML = urgentHtml;
     }
 
-    updateStats();
+    // 初始化
+    updateAllStats();
+    
+    // 每隔5秒自动刷新
+    setInterval(updateAllStats, 5000);
 </script>
-
-</body>
-</html>

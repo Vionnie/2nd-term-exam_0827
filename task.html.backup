@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>四象限任务 · MyLife</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #f3f4f6; padding: 16px; padding-bottom: 80px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        h1 { font-size: 24px; color: #1f2937; }
+        .add-btn { background: #10b981; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        /* 象限标签栏 */
+        .quadrant-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; background: white; padding: 12px; border-radius: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .tab-item { padding: 8px 16px; border-radius: 30px; font-size: 14px; cursor: pointer; background: #f3f4f6; color: #4b5563; white-space: nowrap; }
+        .tab-item.active { background: #10b981; color: white; }
+        .tab-item.urgent-important { background: #fee2e2; color: #b91c1c; }
+        .tab-item.urgent-important.active { background: #b91c1c; color: white; }
+        .tab-item.important-noturgent { background: #fef3c7; color: #92400e; }
+        .tab-item.important-noturgent.active { background: #92400e; color: white; }
+        .tab-item.urgent-notimportant { background: #ffe4e6; color: #9d174d; }
+        .tab-item.urgent-notimportant.active { background: #9d174d; color: white; }
+        .tab-item.notimportant-noturgent { background: #e0e7ff; color: #3730a3; }
+        .tab-item.notimportant-noturgent.active { background: #3730a3; color: white; }
+
+        /* 任务卡片 */
+        .task-card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 8px; display: flex; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 5px solid; }
+        .quadrant-urgent-important { border-left-color: #b91c1c; }
+        .quadrant-important-noturgent { border-left-color: #92400e; }
+        .quadrant-urgent-notimportant { border-left-color: #9d174d; }
+        .quadrant-notimportant-noturgent { border-left-color: #3730a3; }
+        
+        .task-checkbox { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #d1d5db; margin-right: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .task-checkbox.completed { background: #10b981; border-color: #10b981; color: white; }
+        
+        .task-content { flex: 1; }
+        .task-title { font-size: 16px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .task-title.completed { text-decoration: line-through; color: #9ca3af; }
+        .quadrant-badge { font-size: 12px; padding: 2px 8px; border-radius: 20px; display: inline-block; }
+        .badge-urgent-important { background: #fee2e2; color: #b91c1c; }
+        .badge-important-noturgent { background: #fef3c7; color: #92400e; }
+        .badge-urgent-notimportant { background: #ffe4e6; color: #9d174d; }
+        .badge-notimportant-noturgent { background: #e0e7ff; color: #3730a3; }
+        
+        .task-meta { font-size: 12px; color: #9ca3af; margin-top: 4px; }
+        .delete-task { color: #ef4444; font-size: 20px; cursor: pointer; padding: 8px; flex-shrink: 0; }
+        
+        .empty-state { text-align: center; color: #9ca3af; margin-top: 60px; }
+        
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 24px; display: flex; justify-content: space-around; border-top: 1px solid #e5e7eb; }
+        .nav-item { text-align: center; color: #6b7280; text-decoration: none; font-size: 14px; }
+        .nav-item.active { color: #10b981; }
+        
+        .stats-summary { display: flex; justify-content: space-between; background: white; padding: 12px 16px; border-radius: 30px; margin-bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .stat-item { text-align: center; }
+        .stat-label { font-size: 12px; color: #6b7280; }
+        .stat-number { font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="index.html" style="text-decoration:none; color:#1f2937; font-size:28px;">←</a>
+    <h1>✅ 四象限任务</h1>
+    <a href="add-task.html" class="add-btn">+</a>
+</div>
+
+<!-- 统计卡片 -->
+<div class="stats-summary" id="statsSummary">
+    <div class="stat-item">
+        <div class="stat-label">⚡紧急重要</div>
+        <div class="stat-number" id="statUI">0</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-label">📅重要不紧急</div>
+        <div class="stat-number" id="statIN">0</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-label">🔥紧急不重要</div>
+        <div class="stat-number" id="statUN">0</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-label">🗑️不重要不紧急</div>
+        <div class="stat-number" id="statNN">0</div>
+    </div>
+</div>
+
+<!-- 象限标签页 -->
+<div class="quadrant-tabs" id="tabContainer">
+    <div class="tab-item active" data-filter="all">全部</div>
+    <div class="tab-item urgent-important" data-filter="urgent-important">⚡紧急重要</div>
+    <div class="tab-item important-noturgent" data-filter="important-noturgent">📅重要不紧急</div>
+    <div class="tab-item urgent-notimportant" data-filter="urgent-notimportant">🔥紧急不重要</div>
+    <div class="tab-item notimportant-noturgent" data-filter="notimportant-noturgent">🗑️不重要不紧急</div>
+</div>
+
+<!-- 任务列表 -->
+<div id="taskList"></div>
+
+<div class="bottom-nav">
+    <a href="index.html" class="nav-item">🏠 首页</a>
+    <a href="item.html" class="nav-item">📦 物品</a>
+    <a href="task.html" class="nav-item active">✅ 任务</a>
+</div>
+
+<script>
+    // 当前选中的筛选
+    let currentFilter = 'all';
+
+    // 获取任务
+    function getTasks() {
+        let data = localStorage.getItem('mylife_tasks');
+        return data ? JSON.parse(data) : [];
+    }
+
+    // 保存任务
+    function saveTasks(tasks) {
+        localStorage.setItem('mylife_tasks', JSON.stringify(tasks));
+    }
+
+    // 切换完成状态
+    function toggleTask(id) {
+        let tasks = getTasks();
+        tasks = tasks.map(t => {
+            if (t.id == id) {
+                t.completed = !t.completed;
+            }
+            return t;
+        });
+        saveTasks(tasks);
+        renderTasks();
+    }
+
+    // 删除任务
+    function deleteTask(id) {
+        if (confirm('删除这个任务？')) {
+            let tasks = getTasks();
+            tasks = tasks.filter(t => t.id != id);
+            saveTasks(tasks);
+            renderTasks();
+        }
+    }
+
+    // 获取象限中文名和样式
+    function getQuadrantInfo(quadrant) {
+        switch(quadrant) {
+            case 'urgent-important':
+                return { name: '⚡紧急重要', className: 'badge-urgent-important', borderClass: 'quadrant-urgent-important' };
+            case 'important-noturgent':
+                return { name: '📅重要不紧急', className: 'badge-important-noturgent', borderClass: 'quadrant-important-noturgent' };
+            case 'urgent-notimportant':
+                return { name: '🔥紧急不重要', className: 'badge-urgent-notimportant', borderClass: 'quadrant-urgent-notimportant' };
+            case 'notimportant-noturgent':
+                return { name: '🗑️不重要不紧急', className: 'badge-notimportant-noturgent', borderClass: 'quadrant-notimportant-noturgent' };
+            default:
+                return { name: '未分类', className: '', borderClass: '' };
+        }
+    }
+
+    // 更新统计
+    function updateStats() {
+        let tasks = getTasks();
+        let stats = {
+            'urgent-important': 0,
+            'important-noturgent': 0,
+            'urgent-notimportant': 0,
+            'notimportant-noturgent': 0
+        };
+        
+        tasks.forEach(t => {
+            if (!t.completed && t.quadrant) {
+                stats[t.quadrant] = (stats[t.quadrant] || 0) + 1;
+            }
+        });
+        
+        document.getElementById('statUI').innerText = stats['urgent-important'] || 0;
+        document.getElementById('statIN').innerText = stats['important-noturgent'] || 0;
+        document.getElementById('statUN').innerText = stats['urgent-notimportant'] || 0;
+        document.getElementById('statNN').innerText = stats['notimportant-noturgent'] || 0;
+    }
+
+    // 渲染任务列表
+    function renderTasks() {
+        let tasks = getTasks();
+        
+        // 过滤
+        let filtered = tasks;
+        if (currentFilter !== 'all') {
+            filtered = tasks.filter(t => t.quadrant === currentFilter);
+        }
+        
+        // 按日期排序（最近的在前）
+        filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        let html = '';
+        if (filtered.length === 0) {
+            html = '<div class="empty-state">📭 没有任务，点击➕添加</div>';
+        } else {
+            filtered.forEach(task => {
+                let quadrantInfo = getQuadrantInfo(task.quadrant || 'notimportant-noturgent');
+                let dateDisplay = task.date ? task.date : '未设置日期';
+                
+                html += `
+                    <div class="task-card ${quadrantInfo.borderClass}">
+                        <div class="task-checkbox ${task.completed ? 'completed' : ''}" onclick="toggleTask(${task.id})">
+                            ${task.completed ? '✓' : ''}
+                        </div>
+                        <div class="task-content">
+                            <div class="task-title ${task.completed ? 'completed' : ''}">
+                                ${task.title}
+                                <span class="quadrant-badge ${quadrantInfo.className}">${quadrantInfo.name}</span>
+                            </div>
+                            ${task.desc ? `<div style="font-size:13px; color:#6b7280; margin-bottom:4px;">${task.desc}</div>` : ''}
+                            <div class="task-meta">📅 ${dateDisplay}</div>
+                        </div>
+                        <div class="delete-task" onclick="deleteTask(${task.id})">🗑️</div>
+                    </div>
+                `;
+            });
+        }
+        document.getElementById('taskList').innerHTML = html;
+        updateStats();
+    }
+
+    // 标签点击事件
+    document.querySelectorAll('.tab-item').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            currentFilter = this.dataset.filter;
+            renderTasks();
+        });
+    });
+
+    // 读取URL参数
+    const urlParams = new URLSearchParams(window.location.search);
+    const filterParam = urlParams.get('filter');
+    if (filterParam) {
+        // 找到对应的标签并激活
+        const targetTab = document.querySelector(`.tab-item[data-filter="${filterParam}"]`);
+        if (targetTab) {
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            targetTab.classList.add('active');
+            currentFilter = filterParam;
+        }
+    }
+
+    // 初始渲染
+    renderTasks();
+</script>
+
+</body>
+</html>

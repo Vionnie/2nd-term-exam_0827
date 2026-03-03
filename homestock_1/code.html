@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #35bde2;
+        }
+        @layer base {
+            body {
+                @apply bg-[#f8fafc] text-slate-900 font-['Inter',_sans-serif];
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#35bde2",
+                    },
+                },
+            },
+        }
+    </script>
+<title>MyLife 首頁</title>
+</head>
+<body class="pb-24">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 md:px-20 py-4 bg-white/80 backdrop-blur-md border-b border-slate-100">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">all_inclusive</span>
+<h1 class="text-2xl font-black tracking-tight text-slate-900">MyLife</h1>
+</div>
+<p class="text-[10px] text-slate-400 font-medium tracking-widest uppercase ml-1">Home Inventory &amp; Tasks</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end">
+<span class="text-sm font-bold text-slate-700">2024年5月24日</span>
+<span class="text-xs text-slate-400">星期五</span>
+</div>
+<div class="size-10 rounded-full bg-slate-200 bg-cover bg-center border-2 border-white shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCctYXUFE03hVKUfA5fXF6VXiqP4R36poTQDzSlg7z2mh5Kv9e8UvL39Jp29n0r3fITFZvQGmdn47ShM99yzZxJNzj_ASg53TzykXaDP8t7nG396jYLJVq64sPX2qV4ff14FofrxK8cG1dZneknKWoOecd36xXSjrVV9LqnTPKecIKgUDV_680NIPlwpmd4QhwiuO8JplGaSQmI7b2K704aHtA6o_2LJPqNuP-L1PP5kVcm2kbygefxAIiHAg8zG_q3jxsfywdsuEA')"></div>
+</div>
+</header>
+<main class="mx-auto w-full max-w-[1200px] px-6 py-8">
+<section class="mb-12 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm flex flex-col md:flex-row items-center gap-12">
+<div class="relative flex items-center justify-center">
+<svg class="w-48 h-48 transform -rotate-90">
+<circle class="text-slate-100" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.6" stroke-dashoffset="502.6" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-black text-slate-900">0%</span>
+<span class="text-xs text-slate-400 font-bold uppercase tracking-wider">今日進度</span>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-6 w-full">
+<div class="bg-slate-50 p-6 rounded-2xl flex flex-col gap-1">
+<span class="text-slate-500 text-sm font-medium">總任務數</span>
+<span class="text-3xl font-black text-slate-900">12</span>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl flex flex-col gap-1 border-b-4 border-primary/20">
+<span class="text-slate-500 text-sm font-medium">已完成</span>
+<span class="text-3xl font-black text-primary">0</span>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl flex flex-col gap-1">
+<span class="text-slate-500 text-sm font-medium">剩餘任務</span>
+<span class="text-3xl font-black text-slate-900">12</span>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+<div class="group bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-blue-50 rounded-2xl text-primary">
+<span class="material-symbols-outlined text-3xl">inventory_2</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_outward</span>
+</div>
+<h3 class="text-2xl font-black mb-2">📦 我的物品</h3>
+<p class="text-slate-500 font-medium">已存 156 件物品</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 bg-primary/5 rounded-tl-full -mr-16 -mb-16"></div>
+</div>
+<div class="group bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-emerald-50 rounded-2xl text-emerald-500">
+<span class="material-symbols-outlined text-3xl">task_alt</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-emerald-500 transition-colors">arrow_outward</span>
+</div>
+<h3 class="text-2xl font-black mb-2">✅ 我的任務</h3>
+<p class="text-slate-500 font-medium">總共 12 個任務 · 0 已完成</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-tl-full -mr-16 -mb-16"></div>
+</div>
+</section>
+<section class="mb-12">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-2xl font-black flex items-center gap-2">📊 任務四象限</h2>
+<p class="text-slate-400 text-sm mt-1">點擊卡片查看詳情</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-[#ae0d0d] p-6 rounded-3xl text-white shadow-lg shadow-red-900/10 flex flex-col justify-between min-h-[160px] cursor-pointer hover:scale-[1.02] transition-transform">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-xl font-black mb-1">⚡ 緊急重要</h4>
+<p class="text-white/80 text-sm font-medium">馬上做</p>
+</div>
+<span class="text-4xl font-black opacity-40">3</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-bold bg-white/20 w-fit px-3 py-1 rounded-full">
+                            HIGH PRIORITY
+                        </div>
+</div>
+<div class="bg-[#fff70b] p-6 rounded-3xl text-slate-800 shadow-lg shadow-yellow-900/5 flex flex-col justify-between min-h-[160px] cursor-pointer hover:scale-[1.02] transition-transform">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-xl font-black mb-1">📅 重要不緊急</h4>
+<p class="text-slate-600 text-sm font-medium">計劃做</p>
+</div>
+<span class="text-4xl font-black opacity-30">5</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-bold bg-black/5 w-fit px-3 py-1 rounded-full text-slate-700">
+                            SCHEDULED
+                        </div>
+</div>
+<div class="bg-[#ffb300] p-6 rounded-3xl text-white shadow-lg shadow-orange-900/10 flex flex-col justify-between min-h-[160px] cursor-pointer hover:scale-[1.02] transition-transform">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-xl font-black mb-1">🔥 緊急不重要</h4>
+<p class="text-white/80 text-sm font-medium">讓別人做</p>
+</div>
+<span class="text-4xl font-black opacity-40">2</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-bold bg-white/20 w-fit px-3 py-1 rounded-full">
+                            DELEGATE
+                        </div>
+</div>
+<div class="bg-[#11ac06] p-6 rounded-3xl text-white shadow-lg shadow-green-900/10 flex flex-col justify-between min-h-[160px] cursor-pointer hover:scale-[1.02] transition-transform">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-xl font-black mb-1">🗑️ 不重要不緊急</h4>
+<p class="text-white/80 text-sm font-medium">盡量不做</p>
+</div>
+<span class="text-4xl font-black opacity-40">2</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-bold bg-white/20 w-fit px-3 py-1 rounded-full">
+                            LOW PRIORITY
+                        </div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+<section>
+<h2 class="text-xl font-black mb-6 flex items-center gap-2">📋 最近添加的物品</h2>
+<div class="space-y-3">
+<div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+<div class="size-12 rounded-xl bg-slate-100 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEoGbA6PrblBShfZwKW4OTK5J2P-dxBAaXuDwwXkz69Pyq8i-qbOeblBzo30TwxXVVUvCNBPLIM7SekUiGUkZUoRws7DmLK0fHdyU4FqvVC_X_lNRWl23gKHu5j9KML8o4cwaPDpN-Vme_LlZ91Sg8iSyThq5mk7QgX6ypA4sTfDY3V_4FhMXE4edm7re4ahqXF_kL-L_SXux4Aq4bPhc9ue3RZu4TgHZiasbfNUBFXivgjLPi5teW4YQxJSGI5j32MgbuAcZi8mg')"></div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-800">空氣清淨機濾網</h4>
+<p class="text-xs text-slate-400">儲藏室 · 3 小時前</p>
+</div>
+<span class="text-primary material-symbols-outlined">more_vert</span>
+</div>
+<div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+<div class="size-12 rounded-xl bg-slate-100 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBe05yTORS7SMWr-RszCliUBNgKxjHVY9HfDMfK2S5DvKqvOhxoXNaYJMFuOXC_SGjvC56SYO-Cf-1JHaCiBh9lNf8FesoiGGz2JvyH28wv32X2_T1561P20Gm38PnMLNsBgn6bCvfel0pXXd8EQS4lz5hzzf-i1uRD65K08UNdwmB5BhPviypaZjZs6JXqXqLqb-2Ty3Cm2ufQvWQnjXcoXybvpUTDNgxryCY2P7nCunedxQ6E7OcVgeJ8YLAx3RHmLtkdC27mAMA')"></div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-800">羊毛地毯</h4>
+<p class="text-xs text-slate-400">客廳 · 昨日 18:20</p>
+</div>
+<span class="text-primary material-symbols-outlined">more_vert</span>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-xl font-black mb-6 flex items-center gap-2">⚡ 緊急重要任務</h2>
+<div class="space-y-3">
+<div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+<div class="size-10 rounded-full border-2 border-red-500 flex items-center justify-center text-red-500">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-800">修理廚房漏水水龍頭</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-md bg-red-50 text-red-500 text-[10px] font-black uppercase">未完成</span>
+<span class="text-[10px] text-slate-400">截止日期: 今日 18:00</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+<div class="size-10 rounded-full border-2 border-red-500 flex items-center justify-center text-red-500">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-800">繳納本月管理費</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-md bg-red-50 text-red-500 text-[10px] font-black uppercase">未完成</span>
+<span class="text-[10px] text-slate-400">截止日期: 明日</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="bg-white border-t border-slate-100 py-12 mb-20">
+<div class="max-w-[1200px] mx-auto px-6 text-center">
+<p class="text-slate-400 text-xs font-bold tracking-widest">
+                    MADE WITH <span class="text-primary">💙</span> BY Leah、Vionnie
+                </p>
+<p class="text-slate-300 text-[10px] mt-2 uppercase tracking-tighter">© 2024 MYLIFE APP ALL RIGHTS RESERVED</p>
+</div>
+</footer>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-slate-100 px-6 py-3 flex justify-around items-center z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold">首頁</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-bold">物品</span>
+</a>
+<div class="-mt-12">
+<button class="bg-primary text-white size-14 rounded-full shadow-lg shadow-primary/40 flex items-center justify-center border-4 border-white">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span class="text-[10px] font-bold">任務</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">設定</span>
+</a>
+</nav>
+</div>
+
+</body></html>

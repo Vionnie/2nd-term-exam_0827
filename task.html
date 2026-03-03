@@ -1,57 +1,163 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>任务管理 · MyLife</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-        body { background: #f3f4f6; padding: 16px; padding-bottom: 80px; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        h1 { font-size: 24px; color: #1f2937; }
-        .add-btn { background: #10b981; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .date-group { margin-bottom: 20px; }
-        .date-title { font-weight: 600; color: #374151; margin-bottom: 8px; padding-left: 4px; }
-        .task-card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 8px; display: flex; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .task-checkbox { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #d1d5db; margin-right: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .task-checkbox.completed { background: #10b981; border-color: #10b981; color: white; }
-        .task-content { flex: 1; }
-        .task-title { font-size: 16px; margin-bottom: 4px; }
-        .task-title.completed { text-decoration: line-through; color: #9ca3af; }
-        .task-date { font-size: 12px; color: #9ca3af; }
-        .delete-task { color: #ef4444; font-size: 20px; cursor: pointer; padding: 8px; }
-        .empty-state { text-align: center; color: #9ca3af; margin-top: 60px; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 24px; display: flex; justify-content: space-around; border-top: 1px solid #e5e7eb; }
-        .nav-item { text-align: center; color: #6b7280; text-decoration: none; font-size: 14px; }
-        .nav-item.active { color: #10b981; }
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#35bde2",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "urgent-important": "#ef4444",
+                        "important-not-urgent": "#f59e0b",
+                        "urgent-not-important": "#3b82f6",
+                        "not-urgent-not-important": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+            .filled-icon {
+                font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+        }
     </style>
+    <title>✅ 四象限任务 - MyLife</title>
 </head>
-<body>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen pb-20">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+    <header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span class="material-symbols-outlined text-slate-600 dark:text-slate-400">arrow_back</span>
+            </a>
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <span class="text-primary">✅</span> 四象限任务
+            </h1>
+        </div>
+        <a href="add-task.html" class="flex items-center justify-center size-10 rounded-full bg-primary text-white hover:bg-opacity-90 transition-all shadow-lg shadow-primary/20 active:scale-95">
+            <span class="material-symbols-outlined">add</span>
+        </a>
+    </header>
 
-<div class="header">
-    <a href="index.html" style="text-decoration:none; color:#1f2937; font-size:28px;">←</a>
-    <h1>✅ 我的任务</h1>
-    <a href="add-task.html" class="add-btn">+</a>
-</div>
+    <!-- 统计卡片 -->
+    <div class="px-6 py-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">⚡紧急重要</div>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white" id="statUI">0</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">📅重要不紧急</div>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white" id="statIN">0</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">🔥紧急不重要</div>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white" id="statUN">0</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">🗑️不重要不紧急</div>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white" id="statNN">0</div>
+            </div>
+        </div>
+    </div>
 
-<div id="taskList"></div>
+    <!-- 象限标签页 -->
+    <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-[73px] z-40 overflow-x-auto no-scrollbar">
+        <div class="flex px-4 min-w-max">
+            <a class="flex items-center px-4 py-4 border-b-2 border-primary text-primary font-bold text-sm tab-item" href="#" data-filter="all">全部</a>
+            <a class="flex items-center px-4 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-sm whitespace-nowrap tab-item" href="#" data-filter="urgent-important">⚡紧急重要</a>
+            <a class="flex items-center px-4 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-sm whitespace-nowrap tab-item" href="#" data-filter="important-noturgent">📅重要不紧急</a>
+            <a class="flex items-center px-4 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-sm whitespace-nowrap tab-item" href="#" data-filter="urgent-notimportant">🔥紧急不重要</a>
+            <a class="flex items-center px-4 py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-sm whitespace-nowrap tab-item" href="#" data-filter="notimportant-noturgent">🗑️不重要不紧急</a>
+        </div>
+    </nav>
 
-<div class="bottom-nav">
-    <a href="index.html" class="nav-item">🏠 首页</a>
-    <a href="items.html" class="nav-item">📦 物品</a>
-    <a href="tasks.html" class="nav-item active">✅ 任务</a>
+    <!-- 任务列表 -->
+    <main class="max-w-4xl mx-auto w-full px-4 py-6">
+        <div class="space-y-4" id="taskList">
+            <!-- 任务将通过JavaScript动态生成 -->
+            <div class="flex flex-col items-center justify-center py-20 px-6 text-center space-y-4">
+                <div class="size-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center">
+                    <span class="material-symbols-outlined text-4xl text-slate-400">assignment_late</span>
+                </div>
+                <p class="text-slate-500 dark:text-slate-400 font-medium">没有任务，点击➕添加</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-2 z-50">
+        <div class="max-w-md mx-auto flex justify-around items-center">
+            <a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="index.html">
+                <span class="material-symbols-outlined">home</span>
+                <span class="text-[10px] font-medium">首頁</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 p-2 text-primary" href="task.html">
+                <span class="material-symbols-outlined filled-icon">task_alt</span>
+                <span class="text-[10px] font-bold">任務</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="item.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-[10px] font-medium">物品</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="text-[10px] font-medium">設定</span>
+            </a>
+        </div>
+    </nav>
 </div>
 
 <script>
+    // 当前选中的筛选
+    let currentFilter = 'all';
+
+    // 获取URL参数
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlFilter = urlParams.get('filter');
+    if (urlFilter) {
+        currentFilter = urlFilter;
+        // 激活对应的标签
+        document.querySelectorAll('.tab-item').forEach(tab => {
+            if (tab.dataset.filter === urlFilter) {
+                tab.classList.add('border-primary', 'text-primary', 'font-bold');
+                tab.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+            }
+        });
+    } else {
+        // 默认激活"全部"标签
+        document.querySelector('.tab-item[data-filter="all"]').classList.add('border-primary', 'text-primary', 'font-bold');
+    }
+
+    // 获取任务
     function getTasks() {
         let data = localStorage.getItem('mylife_tasks');
         return data ? JSON.parse(data) : [];
     }
 
+    // 保存任务
     function saveTasks(tasks) {
         localStorage.setItem('mylife_tasks', JSON.stringify(tasks));
     }
 
+    // 切换完成状态
     function toggleTask(id) {
         let tasks = getTasks();
         tasks = tasks.map(t => {
@@ -62,59 +168,155 @@
         });
         saveTasks(tasks);
         renderTasks();
+        updateStats();
     }
 
+    // 删除任务
     function deleteTask(id) {
         if (confirm('删除这个任务？')) {
             let tasks = getTasks();
             tasks = tasks.filter(t => t.id != id);
             saveTasks(tasks);
             renderTasks();
+            updateStats();
         }
     }
 
+    // 获取象限中文名和样式
+    function getQuadrantInfo(quadrant) {
+        switch(quadrant) {
+            case 'urgent-important':
+                return { 
+                    name: '⚡紧急重要', 
+                    className: 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
+                    color: 'urgent-important'
+                };
+            case 'important-noturgent':
+                return { 
+                    name: '📅重要不紧急', 
+                    className: 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400',
+                    color: 'important-not-urgent'
+                };
+            case 'urgent-notimportant':
+                return { 
+                    name: '🔥紧急不重要', 
+                    className: 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',
+                    color: 'urgent-not-important'
+                };
+            case 'notimportant-noturgent':
+                return { 
+                    name: '🗑️不重要不紧急', 
+                    className: 'bg-slate-100 text-slate-600 dark:bg-slate-900/30 dark:text-slate-400',
+                    color: 'not-urgent-not-important'
+                };
+            default:
+                return { name: '未分类', className: 'bg-slate-100 text-slate-600', color: 'slate' };
+        }
+    }
+
+    // 更新统计
+    function updateStats() {
+        let tasks = getTasks();
+        let stats = {
+            'urgent-important': 0,
+            'important-noturgent': 0,
+            'urgent-notimportant': 0,
+            'notimportant-noturgent': 0
+        };
+        
+        tasks.forEach(t => {
+            if (!t.completed && t.quadrant) {
+                stats[t.quadrant] = (stats[t.quadrant] || 0) + 1;
+            }
+        });
+        
+        document.getElementById('statUI').innerText = stats['urgent-important'] || 0;
+        document.getElementById('statIN').innerText = stats['important-noturgent'] || 0;
+        document.getElementById('statUN').innerText = stats['urgent-notimportant'] || 0;
+        document.getElementById('statNN').innerText = stats['notimportant-noturgent'] || 0;
+    }
+
+    // 渲染任务列表
     function renderTasks() {
         let tasks = getTasks();
         
-        // 按日期分组
-        let groups = {};
-        tasks.forEach(task => {
-            let date = task.date || '未设置日期';
-            if (!groups[date]) groups[date] = [];
-            groups[date].push(task);
-        });
-
-        // 排序日期
-        let sortedDates = Object.keys(groups).sort((a,b) => a.localeCompare(b));
+        // 过滤
+        let filtered = tasks;
+        if (currentFilter !== 'all') {
+            filtered = tasks.filter(t => t.quadrant === currentFilter);
+        }
+        
+        // 按日期排序（最近的在前）
+        filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
         let html = '';
-        if (tasks.length === 0) {
-            html = '<div class="empty-state">📭 没有任务，点击➕添加</div>';
+        if (filtered.length === 0) {
+            html = `
+                <div class="flex flex-col items-center justify-center py-20 px-6 text-center space-y-4">
+                    <div class="size-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-4xl text-slate-400">assignment_late</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 font-medium">没有任务，点击➕添加</p>
+                </div>
+            `;
         } else {
-            sortedDates.forEach(date => {
-                html += `<div class="date-group"><div class="date-title">📅 ${date}</div>`;
-                groups[date].forEach(task => {
-                    html += `
-                        <div class="task-card">
-                            <div class="task-checkbox ${task.completed ? 'completed' : ''}" onclick="toggleTask(${task.id})">
-                                ${task.completed ? '✓' : ''}
-                            </div>
-                            <div class="task-content">
-                                <div class="task-title ${task.completed ? 'completed' : ''}">${task.title}</div>
-                                ${task.desc ? `<div style="font-size:13px; color:#6b7280;">${task.desc}</div>` : ''}
-                            </div>
-                            <div class="delete-task" onclick="deleteTask(${task.id})">🗑️</div>
+            filtered.forEach(task => {
+                const quadrantInfo = getQuadrantInfo(task.quadrant);
+                const isCompleted = task.completed;
+                
+                html += `
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex gap-4 group hover:shadow-md transition-shadow">
+                        <div class="pt-1">
+                            <button class="size-6 rounded-full border-2 ${isCompleted ? 'border-primary bg-primary' : 'border-slate-300 dark:border-slate-600'} flex items-center justify-center hover:border-primary transition-colors" onclick="toggleTask(${task.id})">
+                                <span class="material-symbols-outlined ${isCompleted ? 'text-white text-[20px] filled-icon' : 'text-primary text-[20px] opacity-0 group-hover:opacity-100 transition-opacity'}">check</span>
+                            </button>
                         </div>
-                    `;
-                });
-                html += '</div>';
+                        <div class="flex-1 space-y-2">
+                            <div class="flex items-start justify-between">
+                                <h3 class="font-bold ${isCompleted ? 'text-slate-400 dark:text-slate-500 line-through' : 'text-slate-900 dark:text-white'} text-lg">${task.title}</h3>
+                                <button class="text-slate-400 hover:text-red-500 transition-colors" onclick="deleteTask(${task.id})">
+                                    <span class="material-symbols-outlined text-xl">delete</span>
+                                </button>
+                            </div>
+                            ${task.description ? `<p class="text-sm ${isCompleted ? 'text-slate-400 dark:text-slate-500' : 'text-slate-500 dark:text-slate-400'} line-clamp-2">${task.description}</p>` : ''}
+                            <div class="flex flex-wrap items-center gap-3 pt-1 ${isCompleted ? 'opacity-60' : ''}">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${quadrantInfo.className}">${quadrantInfo.name}</span>
+                                ${task.date ? `
+                                    <div class="flex items-center gap-1 text-xs text-slate-400">
+                                        <span class="material-symbols-outlined text-sm">calendar_month</span>
+                                        <span>${task.date}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
             });
         }
         document.getElementById('taskList').innerHTML = html;
     }
 
+    // 标签点击事件
+    document.querySelectorAll('.tab-item').forEach(tab => {
+        tab.addEventListener('click', function(e) {
+            e.preventDefault();
+            const filter = this.dataset.filter;
+            currentFilter = filter;
+            
+            // 更新标签样式
+            document.querySelectorAll('.tab-item').forEach(t => {
+                t.classList.remove('border-primary', 'text-primary', 'font-bold');
+                t.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+            });
+            this.classList.add('border-primary', 'text-primary', 'font-bold');
+            this.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+            
+            // 重新渲染任务
+            renderTasks();
+        });
+    });
+
+    // 初始化
+    updateStats();
     renderTasks();
 </script>
-
-</body>
-</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #35bde2;
+        }
+        @layer base {
+            .form-input:focus, .form-textarea:focus {
+                border-color: var(--primary-color);
+                --tw-ring-color: var(--primary-color);
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#35bde2",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>添加/編輯物品 - MyLife</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<header class="sticky top-0 z-10 flex items-center justify-between border-b border-solid border-slate-200 dark:border-slate-800 px-6 md:px-10 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<a class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">arrow_back</span>
+</a>
+<h1 class="text-slate-900 dark:text-white text-xl font-bold leading-tight">添加物品</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDgjC9E-ws69QQfAZyhNfOpGqemCOK1jcLJi1pCJ0_GeaNBYOlhC6oxZMRVwJerZW80sTURmJ8IdKAOKSzFuqiBSQWzp2yKUyXK_59ZeTkFRYH26GfUQrl5DW0GUcx9659kLcv3UVCe5wYnkQPPYtqtiII3f55969ERHOsnNtGJeM6kzce_GcF9QYdff3B6lukznJ8cdiB22vyyo3FdNkZ6XCQV_COSfsNz0MgYPSJfUh1w7f7nUKyKwxNi-QYSX4VSKJeQ2noFe1E");'></div>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-8 px-4">
+<div class="w-full max-w-2xl flex flex-col gap-8">
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+<form class="flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">物品名稱</label>
+<input class="form-input w-full rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-800 focus:border-primary focus:ring-primary h-12 px-4 text-base" placeholder="例如：指甲刀" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">存放位置</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">location_on</span>
+<input class="form-input w-full rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-800 focus:border-primary focus:ring-primary h-12 pl-12 pr-4 text-base" placeholder="例如：玄關櫃第二層" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">詳細描述（可選）</label>
+<textarea class="form-textarea w-full rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-800 focus:border-primary focus:ring-primary p-4 text-base" placeholder="記錄物品的特徵、購買日期或任何備註..." rows="4"></textarea>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+<button class="flex-1 h-12 flex items-center justify-center rounded-xl bg-primary text-white font-bold text-lg hover:opacity-90 transition-opacity" type="submit">
+                                保存
+                            </button>
+<button class="flex-1 h-12 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" type="button">
+                                取消
+                            </button>
+</div>
+</form>
+</div>
+<div class="flex flex-col gap-4">
+<div class="p-4 bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 rounded-2xl flex flex-col items-center gap-3">
+<p class="text-sm text-red-600 dark:text-red-400 text-center">如果您不再需要此物品紀錄，可以將其刪除。此動作無法復原。</p>
+<button class="w-full h-12 flex items-center justify-center rounded-xl bg-red-600 text-white font-bold text-lg hover:bg-red-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined mr-2">delete</span>
+                            刪除這個物品
+                        </button>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 h-20 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-around px-6 z-20">
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-xs font-medium">首頁</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-xs font-medium">物品清單</span>
+</a>
+<div class="relative -top-6">
+<button class="size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-xs font-medium">搜尋</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-xs font-medium">設定</span>
+</a>
+</nav>
+</div>
+
+</body></html>

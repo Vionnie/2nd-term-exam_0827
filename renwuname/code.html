@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#35bde2",
+                        "urgent-red": "#ae0d0d",
+                        "important-yellow": "#fff70b",
+                        "delegate-orange": "#ffb300",
+                        "ignore-green": "#11ac06",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#111d21",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "Noto Sans TC", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            input[type="date"]::-webkit-calendar-picker-indicator {
+                filter: invert(0.5);
+            }
+        }
+        .quadrant-btn.active {
+            @apply ring-4 ring-offset-2 ring-primary border-primary;
+        }
+    </style>
+<title>添加任務 - Homestock</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden pb-24">
+<div class="layout-container flex h-full grow flex-col">
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 md:px-20 py-4 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<a class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</a>
+<h1 class="text-xl font-bold leading-tight tracking-tight">添加任務</h1>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuClXoWIkiNerv5uDtGBBaeGuOwJvXkGxmkpgEK0k7seOBOr-S1ec6GMwNjc5qkluHrJOPlzrNReVfqznn3YUSqulQAjFDaEFl4vAJbJ6VMJCukoYoVQJ4ITaZDrzxkjQHR7up_RUmSBX1Rb4Htju9tq0HMWymxu6caHpKC6LXEsmCxL2gNP5YOhEyHi3zaagW3SC6Qj72z_scDKb83XhXP0dhU2SxYqB2pKIN9ocJuJX1OCsJXpksk9hbg5gFoXJLZnq1xkEZjSaC0')"></div>
+</div>
+</header>
+<main class="mx-auto w-full max-w-[800px] px-6 py-10">
+<form class="flex flex-col gap-8 bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold flex items-center gap-2 text-slate-700 dark:text-slate-300">
+<span>📝 任務內容</span>
+</label>
+<input class="form-input w-full px-4 py-3 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-base" placeholder="例如：準備考試複習資料" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold flex items-center gap-2 text-slate-700 dark:text-slate-300">
+<span>📋 詳細描述（可選）</span>
+</label>
+<textarea class="form-input w-full px-4 py-3 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-base" placeholder="添加更多細節..." rows="3"></textarea>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold flex items-center gap-2 text-slate-700 dark:text-slate-300">
+<span>📅 日期</span>
+</label>
+<input class="form-input w-full px-4 py-3 rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-base" type="date" value="2024-05-20"/>
+</div>
+<div class="flex flex-col gap-4">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">選擇任務優先級</label>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 hover:border-urgent-red/50 transition-all group" type="button">
+<span class="text-2xl mb-2">⚡</span>
+<span class="font-bold text-urgent-red">緊急重要</span>
+<span class="text-xs text-slate-500 mt-1">(馬上做！)</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 hover:border-important-yellow/50 transition-all group" type="button">
+<span class="text-2xl mb-2">📅</span>
+<span class="font-bold text-yellow-600 dark:text-important-yellow">重要不緊急</span>
+<span class="text-xs text-slate-500 mt-1">(計劃做)</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 hover:border-delegate-orange/50 transition-all group" type="button">
+<span class="text-2xl mb-2">🔥</span>
+<span class="font-bold text-delegate-orange">緊急不重要</span>
+<span class="text-xs text-slate-500 mt-1">(讓別人做)</span>
+</button>
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 hover:border-ignore-green/50 transition-all group" type="button">
+<span class="text-2xl mb-2">🗑️</span>
+<span class="font-bold text-ignore-green">不重要不緊急</span>
+<span class="text-xs text-slate-500 mt-1">(盡量不做)</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-4 mt-4">
+<button class="flex-1 bg-primary text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98] transition-all" type="submit">
+                            保存
+                        </button>
+<button class="flex-1 border border-slate-200 dark:border-slate-700 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.98] transition-all" type="button">
+                            取消
+                        </button>
+</div>
+</form>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">首頁</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium">物品</span>
+</a>
+<div class="relative -top-8">
+<button class="bg-primary text-white size-14 rounded-full shadow-lg shadow-primary/40 flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">task_alt</span>
+<span class="text-[10px] font-medium">任務</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">我的</span>
+</a>
+</nav>
+<footer class="hidden md:block bg-transparent py-10">
+<div class="max-w-[1200px] mx-auto px-6 text-center">
+<p class="text-slate-400 dark:text-slate-500 text-xs">
+                        © 2024 Homestock 版權所有 | 吳康悠、焦愛旋
+                    </p>
+</div>
+</footer>
+</div>
+</div>
+
+</body></html>
